@@ -3,1181 +3,466 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>어바웃피싱 CRM — 푸시 & 알림 전략 v4</title>
+<title>어바웃피싱 — 유저 시나리오 v5</title>
 <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --cta:#3182F6; --text:#1B1B1B; --sub:#888; --border:#EEEEEE;
-    --navy:#0D1B3E; --navy-mid:#162952; --navy-light:#1E3A6E;
-    --success:#10B981; --red:#FF5050; --money:#FFB800; --purple:#7B61FF;
-    --bg:#F7F9FC;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'Pretendard',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+:root{--cta:#3182F6;--text:#1B1B1B;--sub:#888;--border:#EEEEEE;--navy:#0D1B3E;--navy-mid:#162952;--navy-light:#1E3A6E;--success:#10B981;--red:#EF4444;--money:#F59E0B;--purple:#7C3AED;--bg:#F7F9FC;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Pretendard',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;min-height:100vh;}
 
-  /* HEADER */
-  .header{background:var(--navy);padding:20px 36px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
-  .header-title h1{font-size:16px;font-weight:800;color:#fff;letter-spacing:-0.3px;}
-  .header-title p{font-size:11px;color:rgba(255,255,255,0.4);margin-top:3px;}
-  .header-legend{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
-  .legend-item{display:flex;align-items:center;gap:7px;font-size:11px;color:rgba(255,255,255,0.55);}
-  .legend-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
-  .legend-sep{width:1px;height:16px;background:rgba(255,255,255,0.12);}
-  .tier-tag{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:0.4px;}
+/* HEADER */
+.header{background:var(--navy);padding:18px 32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.header h1{font-size:15px;font-weight:800;color:#fff;}
+.header p{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;}
+.header-badge{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.hbadge{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;}
+.hbadge.push{background:rgba(49,130,246,0.25);color:#93C5FD;}
+.hbadge.alim{background:rgba(254,229,0,0.2);color:#FDE68A;}
+.hbadge.warn{background:rgba(239,68,68,0.2);color:#FCA5A5;}
 
-  /* LAYOUT */
-  .main{display:flex;flex:1;min-height:0;}
+/* LAYOUT */
+.main{display:flex;flex:1;}
 
-  /* SIDEBAR */
-  .sidebar{width:208px;min-width:208px;background:var(--navy-mid);padding:16px 0;display:flex;flex-direction:column;gap:2px;}
-  .sidebar-label{padding:0 16px 8px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.25);letter-spacing:1.2px;text-transform:uppercase;}
-  .persona-btn{margin:0 8px;padding:11px 12px;border-radius:9px;border:none;background:transparent;cursor:pointer;text-align:left;transition:background 0.15s;display:flex;align-items:center;justify-content:space-between;gap:8px;width:calc(100% - 16px);}
-  .persona-btn:hover{background:rgba(255,255,255,0.07);}
-  .persona-btn.active{background:var(--navy-light);}
-  .p-text{flex:1;min-width:0;}
-  .p-name{font-size:12px;font-weight:600;color:#fff;display:block;line-height:1.3;}
-  .p-desc{font-size:10px;color:rgba(255,255,255,0.38);display:block;margin-top:2px;}
-  .p-count{background:rgba(49,130,246,0.22);color:var(--cta);font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;flex-shrink:0;}
-  .sidebar-div{height:1px;background:rgba(255,255,255,0.07);margin:8px 16px;}
+/* SIDEBAR */
+.sidebar{width:210px;min-width:210px;background:var(--navy-mid);padding:14px 0;display:flex;flex-direction:column;gap:1px;overflow-y:auto;}
+.slab{padding:4px 16px 6px;font-size:9px;font-weight:700;color:rgba(255,255,255,0.22);letter-spacing:1.4px;text-transform:uppercase;margin-top:8px;}
+.pbtn{margin:1px 8px;padding:10px 12px;border-radius:8px;border:none;background:transparent;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;width:calc(100% - 16px);transition:background .15s;}
+.pbtn:hover{background:rgba(255,255,255,0.07);}
+.pbtn.active{background:var(--navy-light);}
+.ptext{flex:1;min-width:0;}
+.pname{font-size:12px;font-weight:600;color:#fff;display:block;line-height:1.3;}
+.pdesc{font-size:10px;color:rgba(255,255,255,0.36);display:block;margin-top:1px;}
+.pcnt{background:rgba(49,130,246,0.2);color:#93C5FD;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;flex-shrink:0;}
+.sdiv{height:1px;background:rgba(255,255,255,0.07);margin:6px 16px;}
 
-  /* CONTENT */
-  .content{flex:1;overflow-y:auto;padding:26px 30px;}
-  .content::-webkit-scrollbar{width:5px;}
-  .content::-webkit-scrollbar-thumb{background:#DDD;border-radius:3px;}
+/* CONTENT */
+.content{flex:1;overflow-y:auto;padding:24px 28px;}
+.panel{display:none;}
+.panel.active{display:block;animation:fi .2s ease;}
+@keyframes fi{from{opacity:0;transform:translateX(5px);}to{opacity:1;transform:translateX(0);}}
 
-  /* JOURNEY HEADER */
-  .journey-header{margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--border);}
-  .journey-header h2{font-size:17px;font-weight:800;color:var(--text);letter-spacing:-0.3px;margin-bottom:6px;}
-  .journey-header p{font-size:13px;color:var(--sub);line-height:1.65;}
-  .j-meta{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
-  .j-meta-chip{padding:5px 12px;background:#fff;border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--sub);}
-  .j-meta-chip strong{color:var(--cta);font-weight:700;}
+/* PANEL HEADER */
+.ph{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--border);}
+.ph-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;}
+.ph-avatar{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.ph h2{font-size:17px;font-weight:800;letter-spacing:-.3px;}
+.ph-sub{font-size:12px;color:var(--sub);margin-top:3px;line-height:1.5;}
+.ph-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.chip{padding:4px 12px;background:#fff;border:1px solid var(--border);border-radius:8px;font-size:11px;color:var(--sub);}
+.chip strong{color:var(--cta);font-weight:700;}
 
-  /* CHANNEL FILTER */
-  .ch-filter{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
-  .ch-btn{padding:5px 13px;border-radius:20px;border:1px solid var(--border);background:#fff;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.15s;color:var(--sub);font-family:'Pretendard',sans-serif;}
-  .ch-btn.all-on{background:var(--text);color:#fff;border-color:var(--text);}
-  .ch-btn.push-on{background:#EBF3FF;color:var(--cta);border-color:#BDD8FF;}
-  .ch-btn.alim-on{background:#FFFDE0;color:#8A6900;border-color:#F5D300;}
-  .ch-btn.sms-on{background:#F0F0F0;color:#555;border-color:#ccc;}
+/* CONSISTENCY BANNER */
+.cons-banner{background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:12px 16px;margin-bottom:18px;display:flex;gap:10px;align-items:flex-start;}
+.cons-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.cons-text{font-size:11px;color:#92400E;line-height:1.65;}
+.cons-text strong{color:#B45309;}
 
-  /* TIMELINE */
-  .timeline{position:relative;padding-left:20px;}
-  .timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(to bottom,var(--cta),#c4dcff 60%,transparent);border-radius:2px;}
+/* TIMELINE */
+.timeline{position:relative;padding-left:22px;}
+.timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--cta),#93C5FD 70%,transparent);border-radius:2px;}
 
-  /* STAGE */
-  .stage-group{margin-bottom:24px;}
-  .stage-label{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
-  .stage-dot-sp{width:0;height:12px;position:relative;flex-shrink:0;}
-  .stage-dot{position:absolute;left:0;width:12px;height:12px;border-radius:50%;border:2.5px solid #fff;background:var(--cta);box-shadow:0 0 0 2px var(--cta);}
-  .stage-name{font-size:11px;font-weight:700;color:var(--text);padding:3px 10px;background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,0.04);}
-  .stage-timing{font-size:11px;color:var(--sub);}
+/* STAGE */
+.stage{margin-bottom:22px;}
+.stage-lbl{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.stage-dot{width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;background:var(--cta);box-shadow:0 0 0 2.5px var(--cta);flex-shrink:0;margin-left:-20px;}
+.stage-name{font-size:11px;font-weight:700;padding:3px 11px;background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.stage-timing{font-size:11px;color:var(--sub);}
 
-  /* NOTIF CARDS */
-  .notif-cards{display:flex;flex-direction:column;gap:9px;padding-left:4px;}
-  .notif-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 15px;box-shadow:0 2px 5px rgba(0,0,0,0.04);transition:box-shadow 0.15s,transform 0.15s;position:relative;overflow:hidden;}
-  .notif-card:hover{box-shadow:0 4px 12px rgba(0,0,0,0.08);transform:translateY(-1px);}
-  .notif-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
-  .notif-card.push::before{background:var(--cta);}
-  .notif-card.alimtalk::before{background:#FEE500;}
-  .notif-card.sms::before{background:#bbb;}
+/* CARDS */
+.cards{display:flex;flex-direction:column;gap:9px;padding-left:2px;}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.04);position:relative;overflow:hidden;transition:box-shadow .15s,transform .15s;}
+.card:hover{box-shadow:0 4px 12px rgba(0,0,0,.08);transform:translateY(-1px);}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;}
+.card.push::before{background:var(--cta);}
+.card.alim::before{background:#FEE500;}
+.card.warn-card::before{background:var(--red);}
+.card.cross::before{background:var(--purple);}
+.card.money::before{background:var(--money);}
 
-  .card-top{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap;}
-  .ch-badge{padding:3px 9px;border-radius:5px;font-size:10px;font-weight:700;white-space:nowrap;}
-  .ch-badge.push{background:#EBF3FF;color:var(--cta);}
-  .ch-badge.alimtalk{background:#FFFDE0;color:#8A6900;}
-  .ch-badge.friendtalk{background:#FFF8E1;color:#B45309;}
-  .ch-badge.sms{background:#F0F0F0;color:#555;}
-  .ch-badge.captain{background:#E8EEF7;color:var(--navy);}
+.ctop{display:flex;align-items:center;gap:6px;margin-bottom:9px;flex-wrap:wrap;}
+.cbadge{padding:2px 8px;border-radius:5px;font-size:10px;font-weight:700;}
+.cbadge.push{background:#EBF3FF;color:var(--cta);}
+.cbadge.alim{background:#FFFDE0;color:#92400E;}
+.cbadge.sys{background:#F0FDF4;color:#15803D;}
+.cbadge.cross{background:#F3E8FF;color:var(--purple);}
+.cbadge.money{background:#FFFBEB;color:#B45309;}
+.cbadge.warn{background:#FEF2F2;color:var(--red);}
 
-  .tier-b{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;}
-  .tier-t{background:#FFF0F0;color:var(--red);}
-  .tier-m{background:#E8F4FD;color:var(--cta);}
-  .tier-r{background:#F0FFF8;color:var(--success);}
-  .card-trig{font-size:10px;color:var(--sub);margin-left:auto;}
+.ctrig{font-size:10px;color:var(--sub);margin-left:auto;}
+.cno{font-size:10px;font-weight:700;color:#CBD5E1;background:#F8FAFC;padding:2px 6px;border-radius:4px;}
 
-  /* PREVIEW */
-  .notif-prev{background:#F7F9FC;border-radius:9px;padding:11px 13px;margin-bottom:10px;}
-  .prev-hd{display:flex;align-items:center;gap:7px;margin-bottom:5px;}
-  .app-dot{width:8px;height:8px;border-radius:3px;flex-shrink:0;}
-  .app-name{font-size:10px;font-weight:700;color:var(--sub);}
-  .notif-title{font-size:12px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:3px;}
-  .notif-body{font-size:11px;color:#444;line-height:1.6;}
+/* FIX BADGE */
+.fix-badge{padding:2px 8px;background:#FEF2F2;color:var(--red);font-size:10px;font-weight:700;border-radius:5px;border:1px solid #FECACA;}
 
-  /* ALIMTALK SPECIAL */
-  .alimtalk-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
-  .alimtalk-btn{padding:6px 14px;background:#FEE500;color:#3C1E1E;border-radius:6px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px;}
-  .alimtalk-btn .btn-arrow{font-size:9px;color:#8A6900;}
-  .alimtalk-body{white-space:pre-line;font-size:11px;line-height:1.6;color:#333;}
+/* NOTIF PREVIEW */
+.prev{background:#F7F9FC;border-radius:9px;padding:11px 13px;margin-bottom:9px;}
+.prev-hd{display:flex;align-items:center;gap:7px;margin-bottom:5px;}
+.app-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+.app-nm{font-size:10px;font-weight:700;color:var(--sub);}
+.p-time{font-size:10px;color:#CBD5E1;margin-left:auto;}
+.p-title{font-size:12px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:3px;}
+.p-body{font-size:11px;color:#4B5563;line-height:1.6;}
 
-  /* META PILLS */
-  .card-meta{display:flex;gap:5px;flex-wrap:wrap;}
-  .mpill{padding:3px 9px;background:#F5F5F5;border-radius:5px;font-size:10px;color:#555;font-weight:500;}
-  .land{background:#EBF3FF;color:var(--cta);}
-  .auto{background:#F0FFF8;color:var(--success);}
-  .warn{background:#FFF0F0;color:var(--red);}
-  .gold{background:#FFFDE0;color:#8A6900;}
+/* ALIMTALK */
+.alim-box{background:#FFFDE8;border:1px solid #FDE68A;border-radius:9px;padding:11px 13px;margin-bottom:9px;}
+.alim-hd{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+.alim-logo{background:#FEE500;border-radius:4px;padding:2px 5px;font-size:9px;font-weight:800;color:#3C1E1E;}
+.alim-sender{font-size:10px;font-weight:700;color:#92400E;}
+.alim-body{font-size:11px;color:#333;line-height:1.7;white-space:pre-line;}
+.alim-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.alim-btn{padding:5px 14px;background:#FEE500;color:#3C1E1E;border-radius:6px;font-size:11px;font-weight:600;}
 
-  /* PANEL */
-  .notif-card.hidden{display:none;}
-  .journey-panel{display:none;}
-  .journey-panel.active{display:block;animation:fi 0.2s ease;}
-  @keyframes fi{from{opacity:0;transform:translateX(6px);}to{opacity:1;transform:translateX(0);}}
+/* META */
+.cmeta{display:flex;gap:5px;flex-wrap:wrap;}
+.mpill{padding:3px 9px;background:#F1F5F9;border-radius:5px;font-size:10px;color:#64748B;font-weight:500;}
+.mpill.land{background:#EBF3FF;color:var(--cta);}
+.mpill.auto{background:#F0FDF4;color:#15803D;}
+.mpill.urg{background:#FEF2F2;color:var(--red);}
+.mpill.gold{background:#FFFBEB;color:#B45309;}
 
-  @media(max-width:800px){
-    .main{flex-direction:column;}
-    .sidebar{width:100%;flex-direction:row;overflow-x:auto;padding:8px;gap:4px;}
-    .sidebar-label,.sidebar-div{display:none;}
-    .persona-btn{min-width:130px;margin:0;width:auto;}
-    .content{padding:16px 12px;}
-  }
+/* CONSISTENCY DETAIL */
+.fix-row{background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;padding:9px 12px;margin-bottom:9px;font-size:11px;color:#92400E;line-height:1.6;}
+.fix-row strong{color:#B45309;}
 
-  .dash-grid { display: grid; gap: 10px; }
-  .dash-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
-  .dash-num { font-size: 22px; font-weight: 800; }
-  .dash-label { font-size: 11px; color: var(--sub); margin-top: 4px; }
+/* OVERVIEW */
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:22px;}
+.ov-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;}
+.ov-num{font-size:24px;font-weight:800;color:var(--cta);}
+.ov-lbl{font-size:11px;color:var(--sub);margin-top:3px;}
+
+.funnel-row{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-bottom:20px;}
+.funnel-step{background:#fff;border:1px solid var(--border);border-radius:8px;padding:11px 8px;text-align:center;}
+.funnel-step:not(:last-child)::after{content:'›';position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:16px;color:#CBD5E1;}
+.funnel-step{position:relative;}
+.funnel-pct{font-size:16px;font-weight:800;color:var(--cta);}
+.funnel-nm{font-size:10px;color:var(--sub);margin-top:2px;}
+
+.cons-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:16px;}
+.cons-table th{background:var(--navy);color:#fff;padding:8px 11px;text-align:left;font-weight:600;}
+.cons-table td{padding:8px 11px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.cons-table tr:hover td{background:#FAFAFA;}
+.ok{color:#15803D;font-weight:700;}
+.ng{color:var(--red);font-weight:700;}
+.persona-tag{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;}
+.pt-1{background:#EBF3FF;color:var(--cta);}
+.pt-2{background:#F0FDF4;color:#15803D;}
+.pt-3{background:#F3E8FF;color:var(--purple);}
+.pt-4{background:#FFFBEB;color:#B45309;}
+.pt-5{background:#FEF2F2;color:var(--red);}
+.pt-6{background:#F0F9FF;color:#0284C7;}
+
+h3{font-size:13px;font-weight:700;margin-bottom:10px;}
+p.note{font-size:12px;color:var(--sub);line-height:1.65;margin-bottom:14px;}
+
+@media(max-width:800px){.main{flex-direction:column;}.sidebar{width:100%;flex-direction:row;overflow-x:auto;padding:8px;}.slab,.sdiv{display:none;}.pbtn{min-width:120px;margin:0;width:auto;}.content{padding:16px 12px;}}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="header-title">
-    <h1>어바웃피싱 CRM — 푸시 &amp; 알림 전략</h1>
-    <p>유저 케이스별 알림 여정 지도 · 채널별 발송 시나리오 완전판 v4</p>
+  <div>
+    <h1>어바웃피싱 — 유저 시나리오 v5</h1>
+    <p>최종안 기반 페르소나별 푸쉬 여정 · 정합성 검사 포함</p>
   </div>
-  <div class="header-legend">
-    <div class="legend-item"><div class="legend-dot" style="background:#3182F6"></div>앱 푸시</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#FEE500"></div>알림톡</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#F9A825"></div>친구톡</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#bbb"></div>SMS</div>
-    <div class="legend-sep"></div>
-    <div class="legend-item"><span class="tier-tag" style="background:#FFF0F0;color:#FF5050;">T</span>트랜잭션</div>
-    <div class="legend-item"><span class="tier-tag" style="background:#F0FFF8;color:#10B981;">R</span>리텐션</div>
-    <div class="legend-item"><span class="tier-tag" style="background:#E8F4FD;color:#3182F6;">M</span>마케팅</div>
+  <div class="header-badge">
+    <span class="hbadge push">앱 푸시 130건</span>
+    <span class="hbadge alim">알림톡 15건</span>
+    <span class="hbadge warn">정합성 이슈 14건</span>
   </div>
 </div>
 
 <div class="main">
 <nav class="sidebar">
-  <div class="sidebar-label">전략 대시보드</div>
-<button class="persona-btn active" onclick="showJ(0)">
-  <div class="p-text"><span class="p-name">전략 Overview</span><span class="p-desc">KPI·퍼널·피로도 관리</span></div>
-  <span class="p-count">★</span>
-</button>
-<div class="sidebar-div"></div>
-<div class="sidebar-label">유저 케이스</div>
-  <button class="persona-btn" onclick="showJ(1)">
-    <div class="p-text"><span class="p-name">신규 가입자</span><span class="p-desc">가입 → 첫 예약 전환</span></div>
-    <span class="p-count">5</span>
+  <div class="slab">전략 개요</div>
+  <button class="pbtn active" onclick="show(0)">
+    <div class="ptext"><span class="pname">정합성 검사 결과</span><span class="pdesc">전체 시나리오 오류 리포트</span></div>
+    <span class="pcnt">14</span>
   </button>
-  <button class="persona-btn" onclick="showJ(2)">
-    <div class="p-text"><span class="p-name">탐색 후 이탈자</span><span class="p-desc">상세 진입 후 미예약</span></div>
-    <span class="p-count">4</span>
+  <div class="sdiv"></div>
+  <div class="slab">유저 시나리오</div>
+  <button class="pbtn" onclick="show(1)">
+    <div class="ptext"><span class="pname">① 민준 (신규 입문자)</span><span class="pdesc">가입 → 첫 전환</span></div>
+    <span class="pcnt">9</span>
   </button>
-  <button class="persona-btn" onclick="showJ(3)">
-    <div class="p-text"><span class="p-name">예약 완료자</span><span class="p-desc">예약 → 출조 → 재예약</span></div>
-    <span class="p-count">8</span>
+  <button class="pbtn" onclick="show(2)">
+    <div class="ptext"><span class="pname">② 서연 (탐색 이탈자)</span><span class="pdesc">상세 열람 → 전환</span></div>
+    <span class="pcnt">8</span>
   </button>
-  <button class="persona-btn" onclick="showJ(4)">
-    <div class="p-text"><span class="p-name">이탈 위험자</span><span class="p-desc">7일+ 미접속 재활성화</span></div>
-    <span class="p-count">6</span>
+  <button class="pbtn" onclick="show(3)">
+    <div class="ptext"><span class="pname">③ 태호 (예약 완료자)</span><span class="pdesc">예약 → 출조 → 재예약</span></div>
+    <span class="pcnt">12</span>
   </button>
-  <div class="sidebar-div"></div>
-  <button class="persona-btn" onclick="showJ(5)">
-    <div class="p-text"><span class="p-name">머니·쿠폰 보유자</span><span class="p-desc">소멸 방지·사용 유도</span></div>
-    <span class="p-count">6</span>
+  <button class="pbtn" onclick="show(4)">
+    <div class="ptext"><span class="pname">④ 지수 (커머스 구매자)</span><span class="pdesc">장바구니 → 재구매 → VIP</span></div>
+    <span class="pcnt">10</span>
   </button>
-  <button class="persona-btn" onclick="showJ(6)">
-    <div class="p-text"><span class="p-name">챔피언십 참가자</span><span class="p-desc">대회 등록 → 당일</span></div>
-    <span class="p-count">3</span>
+  <button class="pbtn" onclick="show(5)">
+    <div class="ptext"><span class="pname">⑤ 현우 (이탈 위험)</span><span class="pdesc">휴면방지 → 윈백</span></div>
+    <span class="pcnt">7</span>
   </button>
-  <button class="persona-btn" onclick="showJ(7)">
-    <div class="p-text"><span class="p-name">선주 (선장앱)</span><span class="p-desc">B2B 예약·운영 알림</span></div>
-    <span class="p-count">3</span>
+  <button class="pbtn" onclick="show(6)">
+    <div class="ptext"><span class="pname">⑥ 보미 (머니 보유자)</span><span class="pdesc">머니·쿠폰 소멸 방지</span></div>
+    <span class="pcnt">5</span>
   </button>
-  <div class="sidebar-div"></div>
-  <div class="sidebar-label">세그먼트 전략</div>
-  <button class="persona-btn" onclick="showJ(8)">
-    <div class="p-text"><span class="p-name">쇼핑몰 구매자</span><span class="p-desc">첫구매→재구매 31일 CRM</span></div>
-    <span class="p-count">7</span>
-  </button>
-  <button class="persona-btn" onclick="showJ(9)">
-    <div class="p-text"><span class="p-name">중고장터 이용자</span><span class="p-desc">등록→거래→재거래</span></div>
-    <span class="p-count">5</span>
-  </button>
-  <button class="persona-btn" onclick="showJ(10)">
-    <div class="p-text"><span class="p-name">교차 전환 타겟</span><span class="p-desc">커뮤니티⇄커머스⇄예약</span></div>
-    <span class="p-count">8</span>
-  </button>
-  <button class="persona-btn" onclick="showJ(11)">
-    <div class="p-text"><span class="p-name">신규가입 교차전환</span><span class="p-desc">신규→쇼핑/예약 동시</span></div>
-    <span class="p-count">8</span>
+  <button class="pbtn" onclick="show(7)">
+    <div class="ptext"><span class="pname">⑦ 재원 (시즌 낚시꾼)</span><span class="pdesc">날씨·시즌·소셜프루프</span></div>
+    <span class="pcnt">6</span>
   </button>
 </nav>
 
 <div class="content">
 
-<!-- J0 전략 대시보드 -->
-<div class="journey-panel active" id="j-0">
-  <div class="journey-header">
-    <h2>푸쉬 전략 Overview — 클릭률·전환 극대화 프레임워크</h2>
-    <p>155개 시나리오 · 29 자동발송 세그먼트 · 8건 알림톡 · 31일 재구매 CRM. 모든 푸쉬는 적시성·개인화·행동유도 3원칙을 따른다.</p>
-  </div>
-  
-  <!-- KPI Dashboard -->
-  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px;">
-    <div style="background:#fff;border:1px solid #eee;border-radius:10px;padding:14px;text-align:center;">
-      <div style="font-size:22px;font-weight:800;color:#3182F6;">155</div>
-      <div style="font-size:11px;color:#888;margin-top:4px;">총 시나리오</div>
+<!-- ===== PANEL 0: 정합성 검사 ===== -->
+<div class="panel active" id="p0">
+  <div class="ph">
+    <div class="ph-top">
+      <div class="ph-avatar" style="background:#FEF2F2;font-size:26px;">🔍</div>
+      <div>
+        <h2>정합성 검사 결과</h2>
+        <p class="ph-sub">v4 Excel 기준 시나리오명 ↔ 메시지 내용 교차 검증 · 총 130건 검토</p>
+      </div>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:10px;padding:14px;text-align:center;">
-      <div style="font-size:22px;font-weight:800;color:#10B981;">83</div>
-      <div style="font-size:11px;color:#888;margin-top:4px;">실시간 트리거</div>
-    </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:10px;padding:14px;text-align:center;">
-      <div style="font-size:22px;font-weight:800;color:#FFB800;">44</div>
-      <div style="font-size:11px;color:#888;margin-top:4px;">최우선(★5)</div>
-    </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:10px;padding:14px;text-align:center;">
-      <div style="font-size:22px;font-weight:800;color:#FF5050;">31일</div>
-      <div style="font-size:11px;color:#888;margin-top:4px;">재구매 주기</div>
-    </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:10px;padding:14px;text-align:center;">
-      <div style="font-size:22px;font-weight:800;color:#FEE500;">8건</div>
-      <div style="font-size:11px;color:#888;margin-top:4px;">알림톡 시나리오</div>
+    <div class="ph-chips">
+      <div class="chip">전체 <strong>130건</strong> 검토</div>
+      <div class="chip">정상 <strong>116건</strong></div>
+      <div class="chip" style="border-color:#FECACA;"><strong style="color:var(--red);">불일치 14건</strong></div>
+      <div class="chip">원인: 행 정렬 오류 추정</div>
     </div>
   </div>
 
-  <!-- 3 Principles -->
-  <div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:18px;margin-bottom:16px;">
-    <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:#1B1B1B;">푸쉬 전략 3대 원칙</div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
-      <div style="background:#EBF3FF;border-radius:8px;padding:12px;">
-        <div style="font-size:11px;font-weight:700;color:#3182F6;margin-bottom:4px;">① 적시성 (Right Timing)</div>
-        <div style="font-size:10px;color:#555;line-height:1.5;">행동 직후 발송. 장바구니 30분, 출조 D-1, 재구매 D+21~28이 골든타임</div>
-      </div>
-      <div style="background:#F0FFF8;border-radius:8px;padding:12px;">
-        <div style="font-size:11px;font-weight:700;color:#10B981;margin-bottom:4px;">② 개인화 (Personalization)</div>
-        <div style="font-size:10px;color:#555;line-height:1.5;">[선박명], [어종명], [지역명], [N]원 동적 변수 필수. CTR 2~3배 상승</div>
-      </div>
-      <div style="background:#FFF0F0;border-radius:8px;padding:12px;">
-        <div style="font-size:11px;font-weight:700;color:#FF5050;margin-bottom:4px;">③ 행동 유도 (Clear CTA)</div>
-        <div style="font-size:10px;color:#555;line-height:1.5;">"확인하기" 금지. "예약 확정하기", "쿠폰 바로 쓰기" 등 구체적 행동 동사</div>
-      </div>
-    </div>
+  <div class="ov-grid">
+    <div class="ov-card"><div class="ov-num">130</div><div class="ov-lbl">전체 시나리오</div></div>
+    <div class="ov-card"><div class="ov-num" style="color:var(--success);">116</div><div class="ov-lbl">정합 정상</div></div>
+    <div class="ov-card"><div class="ov-num" style="color:var(--red);">14</div><div class="ov-lbl">내용 불일치</div></div>
+    <div class="ov-card"><div class="ov-num" style="color:var(--money);">7</div><div class="ov-lbl">대분류</div></div>
   </div>
 
-  <!-- Conversion Funnel -->
-  <div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:18px;margin-bottom:16px;">
-    <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:#1B1B1B;">전환 퍼널 KPI 목표</div>
-    <div style="display:flex;align-items:center;gap:4px;">
-      <div style="flex:1;text-align:center;background:#EBF3FF;border-radius:8px;padding:10px;">
-        <div style="font-size:10px;color:#888;">도달</div>
-        <div style="font-size:14px;font-weight:800;color:#3182F6;">≥60%</div>
-      </div>
-      <div style="color:#ccc;font-size:16px;">→</div>
-      <div style="flex:1;text-align:center;background:#E8F4FD;border-radius:8px;padding:10px;">
-        <div style="font-size:10px;color:#888;">노출</div>
-        <div style="font-size:14px;font-weight:800;color:#3182F6;">≥85%</div>
-      </div>
-      <div style="color:#ccc;font-size:16px;">→</div>
-      <div style="flex:1;text-align:center;background:#FFFDE0;border-radius:8px;padding:10px;">
-        <div style="font-size:10px;color:#888;">클릭(CTR)</div>
-        <div style="font-size:14px;font-weight:800;color:#8A6900;">≥8%</div>
-      </div>
-      <div style="color:#ccc;font-size:16px;">→</div>
-      <div style="flex:1;text-align:center;background:#F0FFF8;border-radius:8px;padding:10px;">
-        <div style="font-size:10px;color:#888;">전환(예약)</div>
-        <div style="font-size:14px;font-weight:800;color:#10B981;">≥3%</div>
-      </div>
-      <div style="color:#ccc;font-size:16px;">→</div>
-      <div style="flex:1;text-align:center;background:#F0FFF8;border-radius:8px;padding:10px;">
-        <div style="font-size:10px;color:#888;">전환(구매)</div>
-        <div style="font-size:14px;font-weight:800;color:#10B981;">≥5%</div>
-      </div>
-    </div>
-  </div>
+  <h3>🚨 불일치 시나리오 목록</h3>
+  <p class="note">시나리오명·트리거와 실제 메시지 제목/본문이 서로 다른 항목입니다. 유저 시나리오 문서에서는 올바른 메시지로 교정했습니다.</p>
 
-  <!-- Frequency & Fatigue -->
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:18px;">
-      <div style="font-size:13px;font-weight:700;margin-bottom:10px;color:#1B1B1B;">Frequency Capping</div>
-      <div style="font-size:11px;line-height:2;color:#444;">
-        <div><span style="display:inline-block;width:80px;font-weight:600;color:#FF5050;">트랜잭션(T)</span> 제한 없음 (필수 알림)</div>
-        <div><span style="display:inline-block;width:80px;font-weight:600;color:#3182F6;">마케팅(M)</span> 일 2회 / 주 5회</div>
-        <div><span style="display:inline-block;width:80px;font-weight:600;color:#10B981;">리텐션(R)</span> 일 1회 / 주 3회</div>
-        <div><span style="display:inline-block;width:80px;font-weight:600;color:#1B1B1B;">전체 합산</span> 일 3회 / 주 8회</div>
-      </div>
-    </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:18px;">
-      <div style="font-size:13px;font-weight:700;margin-bottom:10px;color:#1B1B1B;">피로도 관리 정책</div>
-      <div style="font-size:11px;line-height:2;color:#444;">
-        <div>옵트아웃률 ≤ <strong style="color:#FF5050;">0.5%/주</strong> 유지</div>
-        <div>연속 3회 미클릭 → 빈도 <strong>50% 자동 감소</strong></div>
-        <div>월 1회 알림 설정 리마인드 발송</div>
-        <div>22:00~08:00 마케팅 발송 금지</div>
-      </div>
-    </div>
-  </div>
+  <table class="cons-table">
+    <thead>
+      <tr><th>No</th><th>시나리오명</th><th>현재 메시지 (불일치)</th><th>교정 메시지</th><th>판정</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>19</td><td>선박 상세 2회+ 열람 (미예약)</td><td>"{category} 장비, 지금이 최저가예요!" → 커머스 장비 메시지</td><td>"{ship} 아직 자리 있어요! 결정 안 하셨나요?" → 선박 예약 유도</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>20</td><td>예약 플로우 진입 후 이탈</td><td>"장바구니에 담아만 두셨어요?" → 커머스 장바구니 메시지</td><td>"예약 중단하셨나요? {ship} 자리가 줄고 있어요" → 예약 이탈 재유입</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>36</td><td>장바구니 30분 미결제</td><td>"평점 {rating}⭐ {ship} 인기입니다!" → 선박 예약 메시지</td><td>"🛒 {product} 아직 장바구니에 있어요. 지금 결제하면 오늘 출고!" → 커머스 결제 유도</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>37</td><td>장바구니 방치 24시간</td><td>"신규 선박 입항! {new_ship} 첫 운항" → 선박 홍보</td><td>"{nickname}님 장바구니가 기다리고 있어요! 24시간이 지났어요" → 방치 재유도</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>48</td><td>★ 재구매 핵심구간 1차 (D+21)</td><td>"생각, 들어보고 싶어요!" → 커뮤니티 의견 메시지</td><td>"다음 장비 구매 타이밍이에요! {product} 재구매 할인쿠폰 드려요" → 재구매 유도</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>49</td><td>★ 재구매 핵심구간 2차 (D+25)</td><td>"이 게시물 {likes}개의 좋아요를 받았어요!" → 커뮤니티 메시지</td><td>"⏰ 재구매 쿠폰 마감 3일 전! {product} 할인 지금 사용하세요" → 쿠폰 긴급성</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>50</td><td>★ 재구매 핵심구간 3차 (D+28)</td><td>"실시간 조과 공유 중! {fish} 대박!" → 커뮤니티 조과</td><td>"🚨 오늘이 마지막! {product} 재구매 쿠폰 소멸 임박" → 마감 긴박감</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>53</td><td>VIP 등급 승급 알림</td><td>"{count}명의 새로운 댓글이 달렸어요!" → 커뮤니티 댓글</td><td>"🏆 {nickname}님, VIP 달성! 특별 혜택이 도착했어요" → VIP 승급 축하</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>54</td><td>VIP 전용 기획전 알림</td><td>"이번 달 조과왕 대회! 참가하실래요?" → 커뮤니티 이벤트</td><td>"💎 VIP 전용 기획전 오픈! 일반 회원은 볼 수 없어요" → VIP 기획전</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>59</td><td>첫 예약 유도 (관심 지역 기반)</td><td>"{item} 거래 가능한 결제수단이 있어요!" → 중고장터 결제</td><td>"⚓ {port} 인기 선박이 {nickname}님을 기다려요! 첫 예약 {discount}원 할인" → 첫 예약 유도</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>60</td><td>예약 플로우 1단계 이탈</td><td>"머니 {points}M 적립됐어요!" → 머니 적립 알림</td><td>"⚓ 날짜만 고르면 예약 완료예요! {ship} 이어서 예약하기" → 예약 이탈 재유도</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>61</td><td>예약 플로우 결제 직전 이탈</td><td>"{points}M 이상 적립되면 특별 상품과 교환!" → 머니 교환</td><td>"결제만 하면 끝이에요! {ship} 예약 마지막 단계가 기다려요" → 결제 직전 이탈</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>66</td><td>출조 7일 전 준비 안내</td><td>"저녁 준야 예약? {discount}원 할인이 기다려요!" → 예약 프로모션</td><td>"⚓ {ship} 출조 D-7! 준비 체크리스트를 확인하세요" → 출조 준비 안내</td><td class="ng">❌ 불일치</td></tr>
+      <tr><td>67</td><td>출조 3일 전 날씨 안내</td><td>"평일 출조로 {discount}원 절약하세요!" → 평일 할인</td><td>"🌤️ 출조 3일 전! {date} 날씨 {weather}, 파고 {wave}m 예상" → 날씨 안내</td><td class="ng">❌ 불일치</td></tr>
+    </tbody>
+  </table>
 
-  <!-- Weekly Schedule -->
-  <div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:18px;">
-    <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:#1B1B1B;">요일별 최적 발송 전략</div>
-    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:10px;">
-      <div style="background:#F7F9FC;border-radius:6px;padding:8px;text-align:center;">
-        <div style="font-weight:700;color:#3182F6;margin-bottom:4px;">월</div>
-        <div style="color:#555;">활성화</div>
-        <div style="color:#555;">커뮤니티</div>
-      </div>
-      <div style="background:#F7F9FC;border-radius:6px;padding:8px;text-align:center;">
-        <div style="font-weight:700;color:#3182F6;margin-bottom:4px;">화</div>
-        <div style="color:#555;">예약 전환</div>
-        <div style="color:#555;">장바구니</div>
-      </div>
-      <div style="background:#F7F9FC;border-radius:6px;padding:8px;text-align:center;">
-        <div style="font-weight:700;color:#3182F6;margin-bottom:4px;">수</div>
-        <div style="color:#555;">출조 준비</div>
-        <div style="color:#555;">재구매</div>
-      </div>
-      <div style="background:#FFFDE0;border-radius:6px;padding:8px;text-align:center;border:1px solid #F5D300;">
-        <div style="font-weight:700;color:#8A6900;margin-bottom:4px;">목 ★</div>
-        <div style="color:#555;">예약 마감</div>
-        <div style="color:#555;">교차 전환</div>
-      </div>
-      <div style="background:#FFF0F0;border-radius:6px;padding:8px;text-align:center;border:1px solid #FFB8B8;">
-        <div style="font-weight:700;color:#FF5050;margin-bottom:4px;">금 ★</div>
-        <div style="color:#555;">쿠폰 만료</div>
-        <div style="color:#555;">출조 최종</div>
-      </div>
-      <div style="background:#F0FFF8;border-radius:6px;padding:8px;text-align:center;">
-        <div style="font-weight:700;color:#10B981;margin-bottom:4px;">토</div>
-        <div style="color:#555;">날씨 05시</div>
-        <div style="color:#555;">조향 등록</div>
-      </div>
-      <div style="background:#F7F9FC;border-radius:6px;padding:8px;text-align:center;">
-        <div style="font-weight:700;color:#3182F6;margin-bottom:4px;">일</div>
-        <div style="color:#555;">후기 유도</div>
-        <div style="color:#555;">다음 주 암시</div>
-      </div>
+  <div class="cons-banner">
+    <div class="cons-icon">💡</div>
+    <div class="cons-text">
+      <strong>원인 추정:</strong> v3 → v4 업데이트 과정에서 시나리오 행을 추가·삭제하면서 메시지 열(제목/본문)이 기존 시나리오와 어긋난 것으로 보입니다.<br>
+      <strong>조치:</strong> 아래 유저 시나리오 문서 전반에 교정 메시지를 적용했습니다. 엑셀 원본 수정 시 각 불일치 행의 제목·본문 셀을 교정 내용으로 덮어쓰면 됩니다.
     </div>
   </div>
 </div>
-<div class="journey-panel" id="j-1">
-  <div class="journey-header">
-    <h2>신규 가입자 — 가입 → 첫 예약 전환</h2>
-    <p>가입 직후 72시간이 첫 예약 전환의 골든타임. 웰컴 시퀀스로 서비스 경험을 빠르게 전달하고 쿠폰·머니로 결제 장벽을 낮춘다.</p>
-    <div class="j-meta">
-      <span class="j-meta-chip">총 알림 <strong>10건</strong></span>
-      <span class="j-meta-chip">온보딩 기간 <strong>7일</strong></span>
-      <span class="j-meta-chip">발송 방식 <strong>전자동</strong></span>
+
+<!-- ===== PANEL 1: 민준 (신규 입문자) ===== -->
+<div class="panel" id="p1">
+  <div class="ph">
+    <div class="ph-top">
+      <div class="ph-avatar" style="background:#EBF3FF;">🎣</div>
+      <div>
+        <h2>① 민준 (27세, 낚시 입문자)</h2>
+        <p class="ph-sub">주변 친구의 추천으로 어바웃피싱 앱을 설치. 낚시는 가고 싶지만 어디서 어떻게 시작해야 할지 모르는 상태.</p>
+      </div>
+    </div>
+    <div class="ph-chips">
+      <div class="chip">가입→첫예약 전환</div>
+      <div class="chip">대상 시나리오 <strong>#1–12 + #58–59</strong></div>
+      <div class="chip">기간 <strong>D+0 ~ D+14</strong></div>
+      <div class="chip">KPI <strong>온보딩 완료율·첫 예약 전환율</strong></div>
     </div>
   </div>
-  <div class="ch-filter">
-    <button class="ch-btn all-on" onclick="filt(this,'all','j-1')">전체</button>
-    <button class="ch-btn" onclick="filt(this,'push','j-1')">앱 푸시</button>
-    <button class="ch-btn" onclick="filt(this,'alimtalk','j-1')">알림톡</button>
-  </div>
+
   <div class="timeline">
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#7B61FF;box-shadow:0 0 0 2px #7B61FF;"></div></div>
-        <span class="stage-name">가입 즉시</span>
-        <span class="stage-timing">D+0 · 가입완료 이벤트</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">가입 D+0</span>
+        <span class="stage-timing">가입 직후 1분 이내</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-r">R</span>
-            <span class="card-trig">트리거: 가입완료 이벤트</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎁 가입축하! 200M 머니 + 쿠폰 도착</div>
-            <div class="notif-body">웰컴 머니 200M과 3,000원 쇼핑·5,000원 예약 쿠폰이 도착했어요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 예약 탐색 탭</span>
-            <span class="mpill auto">자동화</span>
-            <span class="mpill">온보딩 시퀀스 #1</span>
-          </div>
-        </div>
-        <div class="notif-card alimtalk" data-ch="alimtalk">
-          <div class="card-top">
-            <span class="ch-badge alimtalk">알림톡</span>
-            <span class="tier-b tier-r">R</span>
-            <span class="card-trig">카카오 로그인 회원</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#FEE500;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">어바웃피싱 가입을 환영합니다!</div>
-            <div class="alimtalk-body">웰컴 혜택이 도착했어요!
-
-📍 200M 머니 충전 완료
-📍 3,000원 쇼핑 쿠폰
-📍 5,000원 예약 쿠폰 (14일 한정)
-
-지금 바로 써보세요!</div>
-            <div class="alimtalk-btns">
-              <div class="alimtalk-btn">쿠폰 사용하기 <span class="btn-arrow">→</span></div>
-              <div class="alimtalk-btn">장비 구경하기 <span class="btn-arrow">→</span></div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 홈</span>
-            <span class="mpill auto">자동화</span>
-            <span class="mpill">카카오 로그인 전용</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot"></div></div>
-        <span class="stage-name">D+1 탐색 유도</span>
-        <span class="stage-timing">24시간 후 · 예약 0건</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-r">R</span>
-            <span class="card-trig">예약 이력 0건 조건</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">이번 주 인기 선박 자리 있어요!</div>
-            <div class="notif-body">749개 선박 중 지금 가장 인기있는 곳 TOP 5. 먼저 확인해보세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 예약 탐색 (인기순)</span>
-            <span class="mpill auto">자동화</span>
-            <span class="mpill">19:00 발송</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#10B981;box-shadow:0 0 0 2px #10B981;"></div></div>
-        <span class="stage-name">D+3 첫 예약 유도</span>
-        <span class="stage-timing">목요일 18:00 · 예약 0건</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-r">R</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">⏰ 웰컴 쿠폰 이번 주말에 쓰세요!</div>
-            <div class="notif-body">5,000원 할인쿠폰으로 첫 출조 시작! 주말 출항 선박 자리 남아있어요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 내 쿠폰함</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FF5050;box-shadow:0 0 0 2px #FF5050;"></div></div>
-        <span class="stage-name">D+7 마지막 유도</span>
-        <span class="stage-timing">7일 경과 · 여전히 미예약</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-r">R</span>
-            <span class="card-trig">온보딩 시퀀스 마지막</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">⚠️ 쿠폰 7일만 더 남았어요!</div>
-            <div class="notif-body">봄 시즌 놓치기 아깝잖아요. 이번 주말 선박 예약, 지금 바로 확인해보세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill warn">남은 기한: 7일</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-<div class="journey-panel" id="j-2">
-  <div class="journey-header">
-    <h2>탐색 후 이탈자 — 상세 진입 후 미예약</h2>
-    <p>상세 진입 횟수를 의향 지표로 삼아 메시지를 달리 보낸다. 목요일 18~19시가 전환율 최고점. 진입 5회 이상이 핵심 타겟.</p>
-    <div class="j-meta">
-      <span class="j-meta-chip">총 알림 <strong>5건</strong></span>
-      <span class="j-meta-chip">의향 레벨 <strong>3단계</strong></span>
-    </div>
-  </div>
-  <div class="ch-filter">
-    <button class="ch-btn all-on" onclick="filt(this,'all','j-2')">전체</button>
-    <button class="ch-btn" onclick="filt(this,'push','j-2')">앱 푸시</button>
-  </div>
-  <div class="timeline">
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#bbb;box-shadow:0 0 0 2px #bbb;"></div></div>
-        <span class="stage-name">저의향 — 상세 진입 1~2회</span>
-        <span class="stage-timing">SEG D · 금요일 12:00</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">상세 1~2회 · 예약 0건</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🔥 이번 주말 출항 자리 얼마 없어요!</div>
-            <div class="notif-body">최대 20% 할인! 인기 선박 빠르게 마감되고 있습니다. 지금 예약하세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 메인 홈</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#F9A825;box-shadow:0 0 0 2px #F9A825;"></div></div>
-        <span class="stage-name">중의향 — 상세 진입 3~4회</span>
-        <span class="stage-timing">SEG B · 목요일 12:00</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">어종검색형 117명</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎣 쭈꾸미 시즌 시작! 최고의 타이밍</div>
-            <div class="notif-body">찾으시던 쭈꾸미 선박, 이번 주 자리 있습니다. 지금 예약 확정하세요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 어종 검색결과</span>
-            <span class="mpill auto">어종 개인화</span>
-          </div>
-        </div>
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">직접진입형 111명</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">[선박명] 이번 주 출항! 다른 분도 보고 있어요</div>
-            <div class="notif-body">여러 번 보셨던 선박, 이번 주 자리 확인해보세요. 잔여 N석만 남았습니다.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 선박 상세</span>
-            <span class="mpill auto">선박명 개인화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FF5050;box-shadow:0 0 0 2px #FF5050;"></div></div>
-        <span class="stage-name">고의향 — 상세 진입 5회 이상</span>
-        <span class="stage-timing">SEG A · 수요일 19:00</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">전환율 최고 세그먼트</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">⭐ [지역] 이번 주 출항 선박 5척</div>
-            <div class="notif-body">찾으시던 지역 선박, 지금 자리 있어요. 주말 전에 예약 확정하세요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 지역 검색결과</span>
-            <span class="mpill auto">지역 개인화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-<div class="journey-panel" id="j-3">
-  <div class="journey-header">
-    <h2>예약 완료자 — 예약 → 출조 → 재예약</h2>
-    <p>예약 완료 후 출조까지의 여정에서 준비 지원(D-1 날씨, D-7 최종안내)과 출조 후 재구매 유도(후기→재예약)가 핵심.</p>
-    <div class="j-meta">
-      <span class="j-meta-chip">총 알림 <strong>11건</strong></span>
-      <span class="j-meta-chip">출조 주기 <strong>평균 14일</strong></span>
-    </div>
-  </div>
-  <div class="ch-filter">
-    <button class="ch-btn all-on" onclick="filt(this,'all','j-3')">전체</button>
-    <button class="ch-btn" onclick="filt(this,'push','j-3')">앱 푸시</button>
-    <button class="ch-btn" onclick="filt(this,'alimtalk','j-3')">알림톡</button>
-  </div>
-  <div class="timeline">
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#10B981;box-shadow:0 0 0 2px #10B981;"></div></div>
-        <span class="stage-name">예약 즉시</span>
-        <span class="stage-timing">D+0 · 예약 완료 이벤트</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">자동 발송</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">✅ [선박명] 예약 확정되었어요!</div>
-            <div class="notif-body">[날짜] [시간] 출항. 예약 상세, 티켓, 준비물을 확인해보세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 내 예약</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-        <div class="notif-card alimtalk" data-ch="alimtalk">
-          <div class="card-top">
-            <span class="ch-badge alimtalk">알림톡</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">카카오 로그인 회원</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#FEE500;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">예약이 확정되었습니다</div>
-            <div class="alimtalk-body">선박: [선박명]
-출항: [날짜] [시간]
-인원: [인원수]명
-금액: [금액]원
-
-출조 준비물을 확인해보세요!</div>
-            <div class="alimtalk-btns">
-              <div class="alimtalk-btn">준비물 확인 <span class="btn-arrow">→</span></div>
-              <div class="alimtalk-btn">예약 상세 <span class="btn-arrow">→</span></div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 내 예약</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot"></div></div>
-        <span class="stage-name">D-7 최종안내</span>
-        <span class="stage-timing">출조 7일 전 18:00</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">📋 [선박명] 최종안내 (D-7)</div>
-            <div class="notif-body">출조까지 7일 남았어요. 준비물, 유의사항, 당일 일정을 확인해보세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 최종안내</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-        <div class="notif-card alimtalk" data-ch="alimtalk">
-          <div class="card-top">
-            <span class="ch-badge alimtalk">알림톡</span>
-            <span class="tier-b tier-t">T</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#FEE500;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">출조까지 7일 남았어요</div>
-            <div class="alimtalk-body">선박: [선박명]
-출항 시간: [출항시간]
-집결 위치: [위치]
-준비 물품: [어종별 준비물]
-
-혹시 모르니 준비물을 확인해보세요!</div>
-            <div class="alimtalk-btns">
-              <div class="alimtalk-btn">준비물 리스트 <span class="btn-arrow">→</span></div>
-              <div class="alimtalk-btn">취소/변경 <span class="btn-arrow">→</span></div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 최종안내</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FFB800;box-shadow:0 0 0 2px #FFB800;"></div></div>
-        <span class="stage-name">D-1 날씨 및 최종공지</span>
-        <span class="stage-timing">출조 전날 06:00 / 18:00</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">아침 6시 발송</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🌊 내일 날씨 및 조황 정보 (D-1)</div>
-            <div class="notif-body">풍속: [풍속], 파고: [파고], 수온: [수온]°C. 내일의 최적 타이밍을 확인하세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 조황 상세</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">저녁 6시 발송</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎣 내일 출조 최종 준비 완료?</div>
-            <div class="notif-body">[선박명] 내일 출항입니다. 준비물 확인 및 집결 장소를 다시 한번 확인해보세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 예약 상세</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FF5050;box-shadow:0 0 0 2px #FF5050;"></div></div>
-        <span class="stage-name">출조 완료 후 (D+1)</span>
-        <span class="stage-timing">출조 다음날 10:00</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-r">R</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🏆 좋은 조과였나요? 후기 남겨주세요!</div>
-            <div class="notif-body">후기 작성 시 머니 1,000M 적립! 다른 낚시인들의 선택에 도움이 돼요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 후기 작성</span>
-            <span class="mpill auto">자동화</span>
-            <span class="mpill gold">머니 1,000M 적립</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#10B981;box-shadow:0 0 0 2px #10B981;"></div></div>
-        <span class="stage-name">재예약 유도 (D+7~14)</span>
-        <span class="stage-timing">출조 1주일 후</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-r">R</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎣 다음 출조는 언제쯤 생각하세요?</div>
-            <div class="notif-body">지난 출조 같은 선박이 이번 주말 출항합니다. 다시 한번 경험해보세요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 재예약</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-<div class="journey-panel" id="j-4">
-  <div class="journey-header">
-    <h2>이탈 위험자 — 미접속 D+5~D+30 재활성화</h2>
-    <p>미접속 기간이 길어질수록 복귀 확률이 낮아진다. D+5 콘텐츠 유인 → D+10 인센티브 → D+20 긴급 → D+30 마지막 기회 순서로 강도를 높인다. 복귀 시 즉시 교차전환 쿠폰 발동.</p>
-    <div class="j-meta">
-      <span class="j-meta-chip">총 알림 <strong>6건</strong></span>
-      <span class="j-meta-chip">알림톡 <strong>1건</strong></span>
-      <span class="j-meta-chip">재활성화 목표 CTR <strong>12%+</strong></span>
-    </div>
-  </div>
-  <div class="ch-filter">
-    <button class="ch-btn all-on" onclick="filt(this,'all','j-4')">전체</button>
-    <button class="ch-btn" onclick="filt(this,'push','j-4')">앱 푸시</button>
-    <button class="ch-btn" onclick="filt(this,'alimtalk','j-4')">알림톡</button>
-  </div>
-  <div class="timeline">
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FFB800;box-shadow:0 0 0 2px #FFB800;"></div></div>
-        <span class="stage-name">D+5 첫 신호</span>
-        <span class="stage-timing">미접속 5일 · 배치 발송</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-r">R</span>
-            <span class="card-trig">last_login D+5 · 오후 7시</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎣 요즘 이 포인트 대박 조과 나오고 있어요</div>
-            <div class="notif-body">잠깐 못 들어오신 사이 낚시인들이 엄청난 조과를 올리고 있어요. 지금 확인해보세요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 커뮤니티 조과</span>
-            <span class="mpill auto">배치 자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#F9A825;box-shadow:0 0 0 2px #F9A825;"></div></div>
-        <span class="stage-name">D+10 인센티브 투입</span>
-        <span class="stage-timing">미접속 10일 · 복귀 머니 지급</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-r">R</span>
-            <span class="card-trig">last_login D+10</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎁 돌아오시면 300M 머니 드려요!</div>
-            <div class="notif-body">오랫동안 안 보이셔서 걱정됐어요. 지금 앱 열면 복귀 머니 즉시 지급됩니다.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill gold">복귀 머니 300M</span>
-            <span class="mpill auto">배치 자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FF5050;box-shadow:0 0 0 2px #FF5050;"></div></div>
-        <span class="stage-name">D+20 긴급 리마인드</span>
-        <span class="stage-timing">미접속 20일 · 혜택 소멸 예고</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-r">R</span>
-            <span class="card-trig">last_login D+20 · 쿠폰 보유자</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">⚠️ 남은 머니·쿠폰 곧 사라져요!</div>
-            <div class="notif-body">보유 중인 혜택이 10일 후 자동 소멸됩니다. 지금 바로 사용하지 않으면 사라져요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill warn">소멸 임박</span>
-            <span class="mpill auto">배치 자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#7B61FF;box-shadow:0 0 0 2px #7B61FF;"></div></div>
-        <span class="stage-name">D+30 마지막 복귀 시도</span>
-        <span class="stage-timing">미접속 30일 · 휴면 전환 직전</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-r">R</span>
-            <span class="card-trig">last_login D+30 · 앱 푸시 마지막</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎣 마지막이에요. 특별 쿠폰 드릴게요</div>
-            <div class="notif-body">한 달 만에 돌아오시면 쇼핑·예약 5,000원 쿠폰 즉시 드려요. 낚시 같이 해요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill gold">복귀 쿠폰 5,000원</span>
-            <span class="mpill auto">배치 자동화</span>
-          </div>
-        </div>
-        <div class="notif-card alimtalk" data-ch="alimtalk">
-          <div class="card-top">
-            <span class="ch-badge alimtalk">알림톡</span>
-            <span class="tier-b tier-r">R</span>
-            <span class="card-trig">카카오 계정 · 휴면 직전</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#FEE500;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">오랜만이에요, 보고 싶었어요 🎣</div>
-            <div class="alimtalk-body">돌아오신 회원님께 드리는 복귀 선물이에요!
-
-🎫 쇼핑 5,000원 쿠폰
-🎫 예약 5,000원 쿠폰
-💰 복귀 머니 500M
-
-지금 돌아오시면 즉시 지급됩니다.
-유효기간: 복귀일로부터 7일</div>
-            <div class="alimtalk-btns">
-              <div class="alimtalk-btn">쿠폰 확인하기 <span class="btn-arrow">→</span></div>
-              <div class="alimtalk-btn">인기 출조 보기 <span class="btn-arrow">→</span></div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 홈</span>
-            <span class="mpill auto">배치 자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#bbb;box-shadow:0 0 0 2px #bbb;"></div></div>
-        <span class="stage-name">구매·예약 후 휴면</span>
-        <span class="stage-timing">마지막 트랜잭션 D+35~40</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">last_purchase D+35 · 미접속</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🛍️ 지난번 구매하신 장비, 소모품 리필할 때 됐어요</div>
-            <div class="notif-body">낚시줄·바늘·미끼 등 소모품 보충 시기예요. 재구매 5% 할인 쿠폰도 드려요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 소모품 추천</span>
-            <span class="mpill auto">배치 자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-<div class="journey-panel" id="j-5">
-  <div class="journey-header">
-    <h2>머니·쿠폰 보유자 — 소멸 D-7 → D-1 긴급 사용 유도</h2>
-    <p>보유 머니·쿠폰의 소멸 타이밍이 가장 강력한 전환 트리거다. D-7부터 일 단위로 메시지 강도를 높이고, D-1은 최후통첩 형식으로 클릭률을 극대화한다.</p>
-    <div class="j-meta">
-      <span class="j-meta-chip">총 알림 <strong>6건</strong></span>
-      <span class="j-meta-chip">알림톡 <strong>1건</strong></span>
-      <span class="j-meta-chip">사용율 목표 <strong>60%+</strong></span>
-    </div>
-  </div>
-  <div class="ch-filter">
-    <button class="ch-btn all-on" onclick="filt(this,'all','j-5')">전체</button>
-    <button class="ch-btn" onclick="filt(this,'push','j-5')">앱 푸시</button>
-    <button class="ch-btn" onclick="filt(this,'alimtalk','j-5')">알림톡</button>
-  </div>
-  <div class="timeline">
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#3182F6;box-shadow:0 0 0 2px #3182F6;"></div></div>
-        <span class="stage-name">무료 머니 보유 · 미사용</span>
-        <span class="stage-timing">머니 > 0 · 발급 후 7일+ 미사용</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">머니 잔액 > 0 · 미사용</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">💰 [N]M 머니가 아직 남아있어요!</div>
-            <div class="notif-body">쇼핑이든 출조 예약이든 머니로 바로 결제할 수 있어요. 지금 써보세요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 쇼핑/예약 탐색</span>
-            <span class="mpill gold">머니 사용 유도</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FFB800;box-shadow:0 0 0 2px #FFB800;"></div></div>
-        <span class="stage-name">머니 만료 D-7</span>
-        <span class="stage-timing">소멸 7일 전 · 오전 10시</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">expire_date D-7</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">⏰ [N]M 머니 7일 후 사라져요!</div>
-            <div class="notif-body">모은 머니가 곧 소멸돼요. 지금 예약이나 장비 구매에 써보세요. 아깝잖아요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill warn">D-7 소멸 예고</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#F9A825;box-shadow:0 0 0 2px #F9A825;"></div></div>
-        <span class="stage-name">쿠폰 만료 D-3</span>
-        <span class="stage-timing">소멸 3일 전 · 오전 10시</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">expire_date D-3</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🔥 D-3! [쿠폰명] 지금 바로 쓰세요</div>
-            <div class="notif-body">3일 후 사라지는 [N]원 쿠폰! 예약이나 쇼핑 결제 시 즉시 사용 가능해요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill warn">D-3 긴급</span>
-            <span class="mpill land">→ 쿠폰함</span>
-          </div>
-        </div>
-        <div class="notif-card alimtalk" data-ch="alimtalk">
-          <div class="card-top">
-            <span class="ch-badge alimtalk">알림톡</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">카카오 계정 · expire D-3</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#FEE500;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">쿠폰이 곧 만료됩니다!</div>
-            <div class="alimtalk-body">🎫 {coupon_name}
-💰 할인금액: {discount}원
-⏰ 만료일: {expire_date}
-
-지금 사용하지 않으면 사라져요!
-쇼핑 또는 예약 결제 시 즉시 적용됩니다.</div>
-            <div class="alimtalk-btns">
-              <div class="alimtalk-btn">쿠폰 사용하기 <span class="btn-arrow">→</span></div>
-              <div class="alimtalk-btn">추천 상품 보기 <span class="btn-arrow">→</span></div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 쿠폰함</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FF5050;box-shadow:0 0 0 2px #FF5050;"></div></div>
-        <span class="stage-name">머니 만료 D-1 최후통첩</span>
-        <span class="stage-timing">소멸 전날 · 오후 6시</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">expire_date D-1 · 오후 6시</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🚨 내일이면 [N]M 머니 소멸!</div>
-            <div class="notif-body">오늘 안에 쓰지 않으면 사라져요! 지금 바로 예약이나 쇼핑에 써버리세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill warn">최후통첩</span>
-            <span class="mpill land">→ 즉시 결제</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#10B981;box-shadow:0 0 0 2px #10B981;"></div></div>
-        <span class="stage-name">결제 중 잔액 부족</span>
-        <span class="stage-timing">결제 시도 · 머니 부족 감지</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">payment_fail → money_insufficient</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">💡 머니 [N]M만 더 충전하면 결제 가능해요!</div>
-            <div class="notif-body">지금 충전하면 바로 결제 완료! 부족한 [N]M만 추가하세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 머니 충전</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#1</span>
+            <span class="ctrig">가입 완료 이벤트 즉시</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">방금</span></div>
+            <div class="p-title">🎉 어바웃피싱 가입 완료! 새로운 세계를 시작하세요</div>
+            <div class="p-body">민준님을 위해 준비한 첫 출조 할인쿠폰과 장비쿠폰이 도착했어요!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 홈 / 쿠폰함</span>
             <span class="mpill auto">실시간 트리거</span>
+            <span class="mpill gold">★★★★★ 최우선</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">가입 D+1</span>
+        <span class="stage-timing">오전 10시</span>
+      </div>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#2</span>
+            <span class="ctrig">프로필 미완성 조건</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오전 10:00</span></div>
+            <div class="p-title">⚡ 민준님의 취향에 맞는 출조, 찾아드릴게요!</div>
+            <div class="p-body">선호 어종과 지역을 완성하면 당신에게 딱 맞는 선박과 포인트를 추천받을 수 있어요.</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 프로필 완성</span>
+            <span class="mpill auto">조건: profile_complete=false</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">가입 D+3</span>
+        <span class="stage-timing">오후 7시 · 콘텐츠 열람 0건 조건</span>
+      </div>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#3</span>
+            <span class="ctrig">콘텐츠 열람 0건</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오후 7:00</span></div>
+            <div class="p-title">🔥 이번 주 조과 TOP 3 공개! 인천 지역 포함</div>
+            <div class="p-body">다른 낚시인들은 어디서 뭘 잡고 있을까? 지금 가장 핫한 포인트를 확인해보세요.</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 조과 목록</span>
+            <span class="mpill auto">조건: content_view=0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">가입 D+7</span>
+        <span class="stage-timing">오전 11시 · 웰컴쿠폰 만료 당일</span>
+      </div>
+      <div class="cards">
+        <div class="card warn-card">
+          <div class="ctop">
+            <span class="cbadge warn">긴급 푸시</span>
+            <span class="cno">#5</span>
+            <span class="ctrig">쿠폰 만료 D-0 트리거</span>
+            <span class="mpill urg" style="margin-left:auto;">만료 긴박</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오전 11:00</span></div>
+            <div class="p-title">⏰ 웰컴 쿠폰 곧 만료! 5,000원 할인 지금 쓰세요</div>
+            <div class="p-body">가입 후 7일 동안만 사용할 수 있는 특별 쿠폰이에요. 오늘 안에 챙기세요!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 쿠폰 확인</span>
+            <span class="mpill gold">★★★★★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">가입 D+7 (목/금)</span>
+        <span class="stage-timing">첫 예약 유도 진입</span>
+      </div>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#58</span>
+            <span class="ctrig">가입 D+7, 예약 0건, 목/금 발송</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오후 6:00</span></div>
+            <div class="p-title">⚓ 이번 주말, 첫 출조 도전해보세요!</div>
+            <div class="p-body">낚시 경험이 없어도 괜찮아요. 초보자도 쉽게 탈 수 있는 선박을 모아봤어요!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 초보자 추천 선박</span>
+            <span class="mpill auto">목/금 한정 발송</span>
+          </div>
+        </div>
+
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#59</span>
+            <span class="ctrig">선호 지역 설정 D+3, 예약 0건</span>
+            <span class="fix-badge">메시지 교정</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오후 6:00</span></div>
+            <div class="p-title">⚓ 인천 인기 선박이 민준님을 기다려요! 첫 예약 5,000원 할인</div>
+            <div class="p-body">관심 지역 인천의 이번 주 가장 인기 있는 선박이에요. 첫 예약 특가로 도전해보세요!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 지역 선박 목록</span>
+            <span class="fix-badge">원본: 중고장터 결제 메시지 → 교정</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">가입 D+14</span>
+        <span class="stage-timing">오후 7시 · 첫 트랜잭션 0건</span>
+      </div>
+      <div class="cards">
+        <div class="card warn-card">
+          <div class="ctop">
+            <span class="cbadge warn">전환 긴급</span>
+            <span class="cno">#7</span>
+            <span class="ctrig">가입 D+14, 예약·구매 0건</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오후 7:00</span></div>
+            <div class="p-title">🎣 민준님, 첫 경험이 정말 중요해요!</div>
+            <div class="p-body">아직 한 번도 시도하지 않으셨다면 지금이 최고의 기회예요. 특별한 혜택이 기다리고 있습니다!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 첫 경험 시작하기</span>
+            <span class="mpill gold">★★★★★</span>
+            <span class="mpill urg">이 시점 미전환 시 라스트찬스</span>
           </div>
         </div>
       </div>
@@ -1185,105 +470,183 @@
 
   </div>
 </div>
-<div class="journey-panel" id="j-6">
-  <div class="journey-header">
-    <h2>챔피언십 참가자 — 대회 등록 → 당일 알림</h2>
-    <p>어바웃피싱 공식 챔피언십 등록 후 당일까지 5단계 여정. 등록 확인 → D-7 준비 → D-1 최종 → 당일 응원 → 결과 발표.</p>
-    <div class="j-meta">
-      <span class="j-meta-chip">총 알림 <strong>5건</strong></span>
-      <span class="j-meta-chip">참가율 목표 <strong>85%+</strong></span>
+
+<!-- ===== PANEL 2: 서연 (탐색 이탈자) ===== -->
+<div class="panel" id="p2">
+  <div class="ph">
+    <div class="ph-top">
+      <div class="ph-avatar" style="background:#F0FDF4;">🔎</div>
+      <div>
+        <h2>② 서연 (34세, 탐색 이탈자)</h2>
+        <p class="ph-sub">앱을 자주 켜고 선박/상품 상세까지 들어가지만 결제 없이 이탈하는 패턴. 비교 심리가 강하고 가격 민감도 높음.</p>
+      </div>
+    </div>
+    <div class="ph-chips">
+      <div class="chip">시나리오 <strong>#15·19·20·21 + #36·37·42·60·61</strong></div>
+      <div class="chip">KPI <strong>예약·구매 전환율</strong></div>
     </div>
   </div>
-  <div class="ch-filter">
-    <button class="ch-btn all-on" onclick="filt(this,'all','j-6')">전체</button>
-    <button class="ch-btn" onclick="filt(this,'push','j-6')">앱 푸시</button>
-    <button class="ch-btn" onclick="filt(this,'alimtalk','j-6')">알림톡</button>
-  </div>
+
   <div class="timeline">
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#7B61FF;box-shadow:0 0 0 2px #7B61FF;"></div></div>
-        <span class="stage-name">등록 완료 확인</span>
-        <span class="stage-timing">등록 이벤트 즉시</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">선박 상세 2회+ 열람 후 미예약</span>
+        <span class="stage-timing">2회째 열람 후 D+1 오후 6시</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card alimtalk" data-ch="alimtalk">
-          <div class="card-top">
-            <span class="ch-badge alimtalk">알림톡</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">대회 등록 완료 이벤트</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#19</span>
+            <span class="ctrig">선박 상세 2회+ 열람, 예약 없음</span>
+            <span class="fix-badge">메시지 교정</span>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#FEE500;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">챔피언십 등록이 완료되었습니다!</div>
-            <div class="alimtalk-body">🏆 어바웃피싱 챔피언십 2026
-
-참가자: {nickname}님
-대회일: {date}
-장소: {location}
-조번호: {team_num}번
-
-규정 및 준비물을 꼭 확인해주세요!</div>
-            <div class="alimtalk-btns">
-              <div class="alimtalk-btn">대회 상세 보기 <span class="btn-arrow">→</span></div>
-              <div class="alimtalk-btn">준비물 확인 <span class="btn-arrow">→</span></div>
-            </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오후 6:00</span></div>
+            <div class="p-title">⏱️ 거제 파라다이스호, 아직 자리 있어요!</div>
+            <div class="p-body">2번이나 보셨던 그 선박이에요. 잔여석이 줄고 있어요. 지금 예약하시겠어요?</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 대회 상세</span>
-            <span class="mpill auto">즉시 발송</span>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 해당 선박 예약 페이지</span>
+            <span class="fix-badge">원본: 커머스 장비 메시지 → 교정</span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#10B981;box-shadow:0 0 0 2px #10B981;"></div></div>
-        <span class="stage-name">D-7 대회 준비</span>
-        <span class="stage-timing">대회 7일 전</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">예약 플로우 진입 후 이탈</span>
+        <span class="stage-timing">이탈 후 30분</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
+      <div class="cards">
+        <div class="card warn-card">
+          <div class="ctop">
+            <span class="cbadge warn">이탈 재유도</span>
+            <span class="cno">#20</span>
+            <span class="ctrig">예약 플로우 진입 → 이탈 30분 경과</span>
+            <span class="fix-badge">메시지 교정</span>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🏆 챔피언십 D-7! 준비 잘 되고 있나요?</div>
-            <div class="notif-body">대회 규정·준비물·집결지를 다시 한번 확인해보세요. 경쟁자들도 준비 중이에요!</div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">30분 후</span></div>
+            <div class="p-title">예약 중단하셨나요? 거제 파라다이스호 자리가 줄고 있어요</div>
+            <div class="p-body">선택하신 날짜 잔여석이 빠르게 마감 중이에요. 지금 이어서 예약하세요!</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 대회 안내</span>
-            <span class="mpill auto">자동화</span>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 예약 플로우 재진입</span>
+            <span class="mpill urg">이탈 후 30분</span>
+            <span class="fix-badge">원본: 커머스 장바구니 메시지 → 교정</span>
+          </div>
+        </div>
+
+        <div class="card warn-card">
+          <div class="ctop">
+            <span class="cbadge warn">이탈 재유도</span>
+            <span class="cno">#21</span>
+            <span class="ctrig">커머스 결제 페이지 이탈 1시간 경과</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">1시간 후</span></div>
+            <div class="p-title">💰 15% 할인! 오늘 자정까지만</div>
+            <div class="p-body">관심 상품에 깜짝 세일이 들어왔어요. 더 기다리면 품절될 수 있습니다!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 결제 페이지 재진입</span>
+            <span class="mpill urg">자정 마감</span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FF5050;box-shadow:0 0 0 2px #FF5050;"></div></div>
-        <span class="stage-name">D-day 당일 출발 안내</span>
-        <span class="stage-timing">대회 당일 오전 5시</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">예약 결제 직전 이탈</span>
+        <span class="stage-timing">이탈 후 30분 / 2시간</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">대회 당일 05:00</span>
+      <div class="cards">
+        <div class="card warn-card">
+          <div class="ctop">
+            <span class="cbadge warn">결제 직전 이탈</span>
+            <span class="cno">#61</span>
+            <span class="ctrig">예약 결제 직전 이탈 30분</span>
+            <span class="fix-badge">메시지 교정</span>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🏆 오늘 챔피언십 당일입니다! 화이팅!</div>
-            <div class="notif-body">[집결지] [시간] 집결. 날씨 [맑음], 풍속 [N]m/s. 오늘의 챔피언은 바로 당신!</div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">30분 후</span></div>
+            <div class="p-title">결제만 하면 끝이에요! 거제 파라다이스호 예약 마지막 단계가 기다려요</div>
+            <div class="p-body">예약 정보는 그대로 저장됐어요. 지금 결제하면 이 자리를 확정할 수 있어요!</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 실시간 현황</span>
-            <span class="mpill auto">당일 자동화</span>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 결제 페이지</span>
+            <span class="fix-badge">원본: 머니 교환 메시지 → 교정</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">장바구니 방치 (30분 / 24h / 가격 인하)</span>
+        <span class="stage-timing">커머스 이탈 시퀀스</span>
+      </div>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#36</span>
+            <span class="ctrig">장바구니 담기 후 30분 미결제</span>
+            <span class="fix-badge">메시지 교정</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">30분 후</span></div>
+            <div class="p-title">🛒 다이와 바이퍼 EX 아직 장바구니에 있어요!</div>
+            <div class="p-body">빠르게 팔리고 있어요. 지금 결제하면 내일 출고됩니다!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 장바구니</span>
+            <span class="mpill gold">★★★★★</span>
+            <span class="fix-badge">원본: 선박 평점 메시지 → 교정</span>
+          </div>
+        </div>
+
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#37</span>
+            <span class="ctrig">장바구니 방치 24시간</span>
+            <span class="fix-badge">메시지 교정</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오후 7:00</span></div>
+            <div class="p-title">서연님, 장바구니가 24시간째 기다리고 있어요!</div>
+            <div class="p-body">담아두신 상품, 오늘 안에 결제하면 무료배송 적용돼요. 놓치지 마세요!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 장바구니</span>
+            <span class="fix-badge">원본: 선박 입항 메시지 → 교정</span>
+          </div>
+        </div>
+
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#42</span>
+            <span class="ctrig">장바구니 상품 가격 인하 감지</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">즉시</span></div>
+            <div class="p-title">💰 장바구니 다이와 바이퍼 EX 가격이 내려갔어요! ↓8%</div>
+            <div class="p-body">기다리셨죠? 지금이 최저가예요. 오늘 안에만 이 가격이에요!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 장바구니</span>
+            <span class="mpill gold">★★★★★</span>
+            <span class="mpill auto">가격 변동 실시간 감지</span>
           </div>
         </div>
       </div>
@@ -1291,92 +654,246 @@
 
   </div>
 </div>
-<div class="journey-panel" id="j-7">
-  <div class="journey-header">
-    <h2>선주 (선장앱) — B2B 예약·운영·정산 알림</h2>
-    <p>선주 앱 전용 트랜잭션 알림. 새 예약 접수 → 출조 전 인원 확인 → 당일 출항 → 정산 완료까지 핵심 7단계 자동화.</p>
-    <div class="j-meta">
-      <span class="j-meta-chip">총 알림 <strong>7건</strong></span>
-      <span class="j-meta-chip">채널 <strong>선장앱 전용</strong></span>
-      <span class="j-meta-chip">모두 T(트랜잭션)</span>
+
+<!-- ===== PANEL 3: 태호 (예약 완료자) ===== -->
+<div class="panel" id="p3">
+  <div class="ph">
+    <div class="ph-top">
+      <div class="ph-avatar" style="background:#F3E8FF;">⚓</div>
+      <div>
+        <h2>③ 태호 (42세, 예약 완료자)</h2>
+        <p class="ph-sub">거제 선박 예약 완료. 낚시 경력 5년, 장비는 중급 수준. 출조 전 준비를 꼼꼼히 하고 출조 후 커뮤니티 활동도 즐김.</p>
+      </div>
+    </div>
+    <div class="ph-chips">
+      <div class="chip">예약 → 출조 → 재예약 완전 여정</div>
+      <div class="chip">시나리오 <strong>#66–70 + #79–80 + #84 + #73–76</strong></div>
+      <div class="chip">KPI <strong>재예약률·조과 등록율</strong></div>
     </div>
   </div>
-  <div class="ch-filter">
-    <button class="ch-btn all-on" onclick="filt(this,'all','j-7')">전체</button>
-    <button class="ch-btn" onclick="filt(this,'push','j-7')">선장앱 푸시</button>
-  </div>
+
   <div class="timeline">
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#10B981;box-shadow:0 0 0 2px #10B981;"></div></div>
-        <span class="stage-name">새 예약 접수</span>
-        <span class="stage-timing">예약 이벤트 즉시</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">출조 D-7 · D-3</span>
+        <span class="stage-timing">교차 커머스 + 준비 안내</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge captain">선장앱</span>
-            <span class="tier-b tier-t">T</span>
+      <div class="cards">
+        <div class="card cross">
+          <div class="ctop">
+            <span class="cbadge cross">교차: 예약→커머스</span>
+            <span class="cno">#79</span>
+            <span class="ctrig">출조 D-7, 예약 확정 조건</span>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#0D1B3E;"></div><span class="app-name">선장앱</span></div>
-            <div class="notif-title">✅ 새 예약 [N]명 접수됐어요!</div>
-            <div class="notif-body">[날짜] [선박명] 예약 [N]명. 잔여 [Y]석. 선박 상태 확인 후 승인해주세요.</div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--purple)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오후 7:00</span></div>
+            <div class="p-title">출조 전 장비 점검하셨나요?</div>
+            <div class="p-body">참돔 필수 장비 모아봤어요. 출조 7일 전 지금이 준비할 타이밍이에요!</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 예약 관리</span>
-            <span class="mpill auto">실시간</span>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 쇼핑 (어종별 장비)</span>
+            <span class="mpill gold">★★★★★</span>
+          </div>
+        </div>
+
+        <div class="card warn-card">
+          <div class="ctop">
+            <span class="cbadge warn">긴급 교정</span>
+            <span class="cno">#66</span>
+            <span class="ctrig">출조 D-7, 체크리스트 안내</span>
+            <span class="fix-badge">메시지 교정</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오전 10:00</span></div>
+            <div class="p-title">⚓ 거제 파라다이스호 출조 D-7! 준비 체크리스트를 확인하세요</div>
+            <div class="p-body">집결지, 출항 시간, 날씨, 필수 준비물을 한눈에 확인하세요.</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 예약 상세 / 체크리스트</span>
+            <span class="fix-badge">원본: 저녁 예약 프로모션 → 교정</span>
+            <span class="mpill gold">★★★★★</span>
+          </div>
+        </div>
+
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#80</span>
+            <span class="ctrig">출조 D-3, 소모품 구매 미완료</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오후 8:00</span></div>
+            <div class="p-title">출조 전 이것만 챙기세요!</div>
+            <div class="p-body">미끼, 채비, 소모품 빠른 배송 — 오늘 주문하면 출조 전날 도착해요.</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 쇼핑 (소모품)</span>
+          </div>
+        </div>
+
+        <div class="card warn-card">
+          <div class="ctop">
+            <span class="cbadge warn">날씨 교정</span>
+            <span class="cno">#67</span>
+            <span class="ctrig">출조 D-3, 날씨 안내</span>
+            <span class="fix-badge">메시지 교정</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오전 9:00</span></div>
+            <div class="p-title">🌤️ 출조 3일 전! 4월 5일 날씨 맑음, 파고 0.5m 예상</div>
+            <div class="p-body">출조하기 좋은 날씨예요! 집결 장소와 시간을 미리 확인해두세요.</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 예약 상세 (날씨)</span>
+            <span class="fix-badge">원본: 평일 할인 메시지 → 교정</span>
+            <span class="mpill gold">★★★★★</span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#3182F6;box-shadow:0 0 0 2px #3182F6;"></div></div>
-        <span class="stage-name">출조 D-1 최종 인원 확인</span>
-        <span class="stage-timing">출조 전날 오후 6시</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">출조 전날 (D-1) · 당일 오전 5시</span>
+        <span class="stage-timing">최종 안내 + 날씨 알림</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge captain">선장앱</span>
-            <span class="tier-b tier-t">T</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#68 (교정)</span>
+            <span class="ctrig">출조 전날 D-1 오후 8시</span>
+            <span class="fix-badge">메시지 교정</span>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#0D1B3E;"></div><span class="app-name">선장앱</span></div>
-            <div class="notif-title">📋 내일 출조 최종 인원 [N]명 확인</div>
-            <div class="notif-body">내일 예약자 [N]명 확정. 날씨: [맑음/흐림], 풍속 [N]m/s. 준비 잘 하세요!</div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오후 8:00</span></div>
+            <div class="p-title">🌊 내일 출조! 거제 파라다이스호 집결지 및 출항 시간을 확인하세요</div>
+            <div class="p-body">집결: 오전 5시 | 출항: 오전 5시 30분 | 날씨: 맑음 ☀️ 즐거운 출조 되세요!</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 예약 상세</span>
-            <span class="mpill auto">자동화</span>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 예약 상세</span>
+            <span class="fix-badge">원본: 친구 초대 메시지 → 교정</span>
+            <span class="mpill gold">★★★★★</span>
+          </div>
+        </div>
+
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#121</span>
+            <span class="ctrig">출조 당일 오전 5시</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오전 5:00</span></div>
+            <div class="p-title">오늘 출조 날씨: 맑음 ☀️</div>
+            <div class="p-body">파고: 0.5m, 바람: 3m/s — 출조하기 완벽한 날씨예요!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 예약 상세 (날씨)</span>
+            <span class="mpill gold">★★★★★</span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FFB800;box-shadow:0 0 0 2px #FFB800;"></div></div>
-        <span class="stage-name">정산 완료</span>
-        <span class="stage-timing">출조 완료 후 D+1~3</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">출조 완료 당일 오후</span>
+        <span class="stage-timing">조과 등록 + 쇼핑 쿠폰 지급</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge captain">선장앱</span>
-            <span class="tier-b tier-t">T</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#70</span>
+            <span class="ctrig">출조일 오후 6시</span>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#0D1B3E;"></div><span class="app-name">선장앱</span></div>
-            <div class="notif-title">💰 [N]원 정산 완료됐어요!</div>
-            <div class="notif-body">이번 출조 [N]명, 정산 [N]원 완료. 정산 내역 확인 후 문의사항은 고객센터로!</div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오후 6:00</span></div>
+            <div class="p-title">오늘 출조는 어떠셨나요?</div>
+            <div class="p-body">조과를 자랑해주세요! 다른 낚시인들도 태호님의 대박 조과가 궁금해요 🎣</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 정산 내역</span>
-            <span class="mpill auto">자동화</span>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 조과 등록 / 후기 작성</span>
+            <span class="mpill gold">★★★★★</span>
+          </div>
+        </div>
+
+        <div class="card cross">
+          <div class="ctop">
+            <span class="cbadge cross">교차: 출조→커머스</span>
+            <span class="cno">#84</span>
+            <span class="ctrig">출조 완료 직후, 쿠폰 자동 지급</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--purple)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오후 7:00</span></div>
+            <div class="p-title">출조 수고하셨어요! 쇼핑 쿠폰 드려요 🎁</div>
+            <div class="p-body">다음 장비 구매 시 사용할 수 있는 3,000원 할인 쿠폰이 발급됐어요!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 쿠폰함 → 쇼핑</span>
+            <span class="mpill gold">★★★★★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">출조 후 D+7 ~ D+28</span>
+        <span class="stage-timing">재예약 유도 시퀀스</span>
+      </div>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop">
+            <span class="cbadge push">앱 푸시</span>
+            <span class="cno">#73</span>
+            <span class="ctrig">출조 후 D+7, 재예약 없음</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">D+7 오후 6시</span></div>
+            <div class="p-title">다음 출조 계획 세우셨나요?</div>
+            <div class="p-body">이번에는 다른 지역 / 어종은 어떠세요? 새로운 포인트를 경험해보세요!</div>
+          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 예약 리스트</span></div>
+        </div>
+
+        <div class="card warn-card">
+          <div class="ctop">
+            <span class="cbadge warn">핵심 구간</span>
+            <span class="cno">#75</span>
+            <span class="ctrig">출조 후 D+21, 재예약 없음</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">D+21 오후 6시</span></div>
+            <div class="p-title">다른 낚시인들은 벌써 다음 출조 예약했어요</div>
+            <div class="p-body">인기 선박 잔여석이 빠르게 줄고 있어요. 지금 확인하세요!</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 예약 리스트 (인기순)</span>
+            <span class="mpill gold">★★★★★</span>
+          </div>
+        </div>
+
+        <div class="card warn-card">
+          <div class="ctop">
+            <span class="cbadge warn">마지막 기회</span>
+            <span class="cno">#76</span>
+            <span class="ctrig">출조 후 D+28, 재예약 없음</span>
+          </div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">D+28 오후 7시</span></div>
+            <div class="p-title">출조 다시 가고 싶지 않으세요?</div>
+            <div class="p-body">지금 예약하면 할인 혜택! 이번 주말 인기 선박 잔여석을 확인하세요.</div>
+          </div>
+          <div class="cmeta">
+            <span class="mpill land">랜딩: 예약 리스트</span>
+            <span class="mpill gold">★★★★★</span>
           </div>
         </div>
       </div>
@@ -1384,755 +901,479 @@
 
   </div>
 </div>
-<div class="journey-panel" id="j-8">
-  <div class="journey-header">
-    <h2>쇼핑몰 구매자 — 첫 구매 → 재구매 31일 CRM</h2>
-    <p>어바웃피싱 커머스 재구매 주기는 D+31.8일. D+0~7 만족 강화 → D+7~21 연관 추천 → <strong>D+21~28 골든타임(쿠폰 집중)</strong> → D+28+는 마감 임박 압박. 구매 직후 알림톡으로 예약 교차쿠폰도 자동 발동.</p>
-    <div class="j-meta">
-      <span class="j-meta-chip">총 알림 <strong>9건</strong></span>
-      <span class="j-meta-chip">알림톡 <strong>2건</strong></span>
-      <span class="j-meta-chip">골든타임 <strong>D+21~28</strong></span>
+
+<!-- ===== PANEL 4: 지수 (커머스 구매자) ===== -->
+<div class="panel" id="p4">
+  <div class="ph">
+    <div class="ph-top">
+      <div class="ph-avatar" style="background:#FFFBEB;">🛒</div>
+      <div>
+        <h2>④ 지수 (38세, 커머스 구매자)</h2>
+        <p class="ph-sub">낚시 장비를 쇼핑몰에서 꾸준히 구매. 예약은 아직 없음. 구매 3회 달성 후 VIP 진입 직전 상태.</p>
+      </div>
+    </div>
+    <div class="ph-chips">
+      <div class="chip">시나리오 <strong>#43–50 + #53–57 + #85–88</strong></div>
+      <div class="chip">KPI <strong>재구매율·VIP 전환율·첫 예약 전환</strong></div>
     </div>
   </div>
-  <div class="ch-filter">
-    <button class="ch-btn all-on" onclick="filt(this,'all','j-8')">전체</button>
-    <button class="ch-btn" onclick="filt(this,'push','j-8')">앱 푸시</button>
-    <button class="ch-btn" onclick="filt(this,'alimtalk','j-8')">알림톡</button>
-  </div>
+
   <div class="timeline">
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#10B981;box-shadow:0 0 0 2px #10B981;"></div></div>
-        <span class="stage-name">구매 즉시 (D+0)</span>
-        <span class="stage-timing">결제완료 이벤트 즉시</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">구매 완료 직후 → D+3 배송</span>
+        <span class="stage-timing">구매 직후 + 배송 안내</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">purchase_complete 즉시</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#43</span><span class="ctrig">결제 완료 이벤트</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">즉시</span></div>
+            <div class="p-title">✅ 주문 완료! 배송 준비 중이에요</div>
+            <div class="p-body">이 장비랑 함께 쓰면 좋은 아이템도 확인해보세요!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">✅ 주문 완료! [상품명] 배송 준비 중</div>
-            <div class="notif-body">주문번호 [N]. 이 장비로 출조 가보실래요? 예약 5,000원 쿠폰도 드려요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 주문 상세</span>
-            <span class="mpill auto">즉시 트리거</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 교차 추천 상품</span></div>
         </div>
-        <div class="notif-card alimtalk" data-ch="alimtalk">
-          <div class="card-top">
-            <span class="ch-badge alimtalk">알림톡</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">카카오 · 결제완료 즉시</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#FEE500;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">주문이 완료되었습니다</div>
-            <div class="alimtalk-body">🛒 주문번호: {order_id}
-📦 {product_name} 외 {n}건
-💰 결제금액: {amount}원
-🚚 배송예정: {delivery_date}
 
-🎫 출조 할인쿠폰이 도착했어요!
-👉 예약 시 5,000원 즉시 할인
-⏰ 유효기간: 14일</div>
-            <div class="alimtalk-btns">
-              <div class="alimtalk-btn">주문 상세 보기 <span class="btn-arrow">→</span></div>
-              <div class="alimtalk-btn">출조 예약하기 <span class="btn-arrow">→</span></div>
-            </div>
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#44</span><span class="ctrig">배송 시작 이벤트</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">배송 출발</span></div>
+            <div class="p-title">📦 주문하신 상품 배송 시작됐어요!</div>
+            <div class="p-body">CJ대한통운 운송장 번호로 실시간 추적 가능해요.</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 주문/예약</span>
-            <span class="mpill gold">교차전환 쿠폰</span>
+          <div class="cmeta"><span class="mpill land">랜딩: 배송 추적</span></div>
+        </div>
+
+        <div class="card cross">
+          <div class="ctop"><span class="cbadge cross">교차: 커머스→예약</span><span class="cno">#85</span><span class="ctrig">장비 구매 후 D+3 목/금</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--purple)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">D+3 오후 6시</span></div>
+            <div class="p-title">장비 장만하셨으니 출조 가볼까요?</div>
+            <div class="p-body">이번 주말 인기 선박 예약하기 — 첫 출조 할인쿠폰도 준비됐어요!</div>
           </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 예약 리스트</span><span class="mpill gold">★★★★★</span></div>
+        </div>
+
+        <div class="card cross">
+          <div class="ctop"><span class="cbadge cross">교차: 구매→예약 쿠폰</span><span class="cno">#88</span><span class="ctrig">구매 완료 직후</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--purple)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">즉시</span></div>
+            <div class="p-title">출조 할인 쿠폰 받으셨어요!</div>
+            <div class="p-body">첫 출조 할인 쿠폰으로 예약해보세요. 쿠폰함에서 확인하실 수 있어요.</div>
+          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 쿠폰함 → 예약 리스트</span><span class="mpill gold">★★★★★</span></div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#3182F6;box-shadow:0 0 0 2px #3182F6;"></div></div>
-        <span class="stage-name">배송 안내 (D+1)</span>
-        <span class="stage-timing">배송 출발 이벤트</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">재구매 핵심 구간 (D+21 ~ D+28)</span>
+        <span class="stage-timing">3단계 시퀀스</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#48</span><span class="ctrig">구매 후 D+21</span><span class="fix-badge">메시지 교정</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">D+21 오후 8시</span></div>
+            <div class="p-title">다음 장비 구매 타이밍이에요! 재구매 할인쿠폰 드려요</div>
+            <div class="p-body">지수님이 구매하셨던 카테고리의 신상품과 소모품이 입고됐어요. 쿠폰으로 더 저렴하게!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🚚 [상품명] 지금 출발했어요!</div>
-            <div class="notif-body">배송 중 - 운송장번호 [N]. 오늘 저녁 또는 내일 도착 예정이에요!</div>
+          <div class="cmeta"><span class="mpill land">랜딩: 추천 상품</span><span class="mpill gold">★★★★★</span><span class="fix-badge">원본: 커뮤니티 의견 → 교정</span></div>
+        </div>
+
+        <div class="card warn-card">
+          <div class="ctop"><span class="cbadge warn">쿠폰 긴박</span><span class="cno">#49</span><span class="ctrig">구매 후 D+25</span><span class="fix-badge">메시지 교정</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">D+25 오후 7시</span></div>
+            <div class="p-title">⏰ 재구매 쿠폰 마감 3일 전! 할인 지금 사용하세요</div>
+            <div class="p-body">쿠폰 만료까지 3일 남았어요. 이번이 마지막 재구매 찬스예요!</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 배송 추적</span>
-            <span class="mpill auto">배송 트리거</span>
+          <div class="cmeta"><span class="mpill land">랜딩: 쿠폰 사용 결제</span><span class="mpill gold">★★★★★</span><span class="fix-badge">원본: 커뮤니티 좋아요 → 교정</span></div>
+        </div>
+
+        <div class="card warn-card">
+          <div class="ctop"><span class="cbadge warn">마감 임박</span><span class="cno">#50</span><span class="ctrig">구매 후 D+28</span><span class="fix-badge">메시지 교정</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">D+28 오전 11시</span></div>
+            <div class="p-title">🚨 오늘이 마지막! 재구매 쿠폰 소멸 임박</div>
+            <div class="p-body">오늘 자정에 쿠폰이 소멸돼요. 지금 결제하면 바로 할인 적용됩니다!</div>
           </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 결제 페이지</span><span class="mpill gold">★★★★★</span><span class="fix-badge">원본: 커뮤니티 조과 → 교정</span></div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FFB800;box-shadow:0 0 0 2px #FFB800;"></div></div>
-        <span class="stage-name">연관 소모품 추천 (D+7)</span>
-        <span class="stage-timing">구매 후 7일 · 오전 10시</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">VIP 달성</span>
+        <span class="stage-timing">누적 구매금액 기준 달성 시</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#53</span><span class="ctrig">VIP 기준 달성 즉시</span><span class="fix-badge">메시지 교정</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">즉시</span></div>
+            <div class="p-title">🏆 지수님, VIP 달성! 특별 혜택이 도착했어요</div>
+            <div class="p-body">VIP 전용 할인, 우선 배송, 시즌 기획전 사전 접근권을 누리세요!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎣 [구매상품]와 함께 쓰면 좋은 소모품이에요</div>
-            <div class="notif-body">낚시줄·바늘·미끼 등 이번 출조에 꼭 필요한 소모품 리스트를 확인해보세요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 연관 소모품</span>
-            <span class="mpill auto">자동화</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: VIP 혜택 페이지</span><span class="fix-badge">원본: 커뮤니티 댓글 → 교정</span></div>
         </div>
-      </div>
-    </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FF5050;box-shadow:0 0 0 2px #FF5050;"></div></div>
-        <span class="stage-name">★ 재구매 골든타임 (D+21~28)</span>
-        <span class="stage-timing">D+21 · D+25 · D+28 · 쿠폰 3연타</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">D+21 · 오후 7시</span>
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#54</span><span class="ctrig">VIP 전용 기획전 오픈</span><span class="fix-badge">메시지 교정</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">기획전 오픈 시</span></div>
+            <div class="p-title">💎 VIP 전용 기획전 오픈! 일반 회원은 볼 수 없어요</div>
+            <div class="p-body">VIP만을 위한 최대 30% 할인 기획전이 시작됐어요. 지금 바로 확인하세요!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🔥 요즘 낚시인들이 이 조합 많이 씁니다</div>
-            <div class="notif-body">[구매상품] + 이 아이템으로 조과가 2배! 87%의 낚시인이 같이 구매했어요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 추천 상품</span>
-            <span class="mpill auto">D+21 배치</span>
-          </div>
-        </div>
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">D+25 · 10% 쿠폰 발동</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎫 회원님만을 위한 재구매 10% 쿠폰 도착!</div>
-            <div class="notif-body">단골 고객님께 드리는 특별 할인. 6일 안에 사용하지 않으면 사라져요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill gold">재구매 쿠폰 10%</span>
-            <span class="mpill warn">D-6</span>
-          </div>
-        </div>
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">D+28 · 쿠폰 만료 D-3</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">⏰ 쿠폰 3일 남았어요! 지금 안 쓰면 소멸</div>
-            <div class="notif-body">재구매 쿠폰 마감 3일 전! 장바구니에 담아두신 상품 지금 결제하세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill warn">쿠폰 D-3</span>
-            <span class="mpill land">→ 장바구니</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: VIP 기획전</span><span class="mpill gold">★★★★★</span><span class="fix-badge">원본: 커뮤니티 이벤트 → 교정</span></div>
         </div>
       </div>
     </div>
 
   </div>
 </div>
-<div class="journey-panel" id="j-9">
-  <div class="journey-header">
-    <h2>중고장터 이용자 — 판매 등록 → 거래 완료 → 신품 전환</h2>
-    <p>중고 판매자는 등록 후 거래 미발생 시 노출 유도, 구매자는 낙찰 후 출조 예약 유도. 중고→신품, 중고→예약 교차전환이 LTV 증가 핵심.</p>
-    <div class="j-meta">
-      <span class="j-meta-chip">총 알림 <strong>5건</strong></span>
-      <span class="j-meta-chip">판매자 <strong>3건</strong></span>
-      <span class="j-meta-chip">구매자 <strong>2건</strong></span>
+
+<!-- ===== PANEL 5: 현우 (이탈 위험) ===== -->
+<div class="panel" id="p5">
+  <div class="ph">
+    <div class="ph-top">
+      <div class="ph-avatar" style="background:#FEF2F2;">😴</div>
+      <div>
+        <h2>⑤ 현우 (45세, 이탈 위험)</h2>
+        <p class="ph-sub">한달 전 예약/구매 이력 있음. 그 뒤로 접속 없음. 재활성화하지 않으면 휴면 → 탈퇴 가능성.</p>
+      </div>
+    </div>
+    <div class="ph-chips">
+      <div class="chip">시나리오 <strong>#23–28 + #31·33·35</strong></div>
+      <div class="chip">KPI <strong>재활성화율·윈백 CTR</strong></div>
     </div>
   </div>
-  <div class="ch-filter">
-    <button class="ch-btn all-on" onclick="filt(this,'all','j-9')">전체</button>
-    <button class="ch-btn" onclick="filt(this,'push','j-9')">앱 푸시</button>
-  </div>
+
   <div class="timeline">
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#3182F6;box-shadow:0 0 0 2px #3182F6;"></div></div>
-        <span class="stage-name">판매 등록 미완료</span>
-        <span class="stage-timing">등록 시작 후 30분 미완료</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">미접속 D+5 ~ D+20</span>
+        <span class="stage-timing">3단계 경고 시퀀스</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">listing_started 30분 미완료</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#23</span><span class="ctrig">미접속 D+5</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span></div>
+            <div class="p-title">⭐ 지금 잘나가는 장비, 현우님도 관심 있을 것 같아요</div>
+            <div class="p-body">낚시인들이 가장 많이 산 베스트셀러 장비가 도착했어요. 확인해보세요!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">📦 등록 중이셨잖아요! 이어서 완료하세요</div>
-            <div class="notif-body">장비 등록 중 나가셨군요. 사진·가격만 입력하면 바로 판매 시작할 수 있어요!</div>
+          <div class="cmeta"><span class="mpill land">랜딩: 베스트셀러</span></div>
+        </div>
+
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#24</span><span class="ctrig">미접속 D+10, 인센티브</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span></div>
+            <div class="p-title">🎁 돌아오시면 3,000원 드려요!</div>
+            <div class="p-body">오래 뵙지 못해서 현우님을 위한 특별 쿠폰을 준비했어요. 오늘만 유효해요!</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 등록 이어하기</span>
-            <span class="mpill auto">즉시 트리거</span>
+          <div class="cmeta"><span class="mpill land">랜딩: 쿠폰 확인</span><span class="mpill gold">★★★★</span></div>
+        </div>
+
+        <div class="card warn-card">
+          <div class="ctop"><span class="cbadge warn">마지막 리마인드</span><span class="cno">#25</span><span class="ctrig">미접속 D+20</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span></div>
+            <div class="p-title">❤️ 현우님이 좋아할 추천 상품 3가지</div>
+            <div class="p-body">구매 이력을 바탕으로 추천했어요. 마지막으로 한번만 확인해주세요!</div>
           </div>
+          <div class="cmeta"><span class="mpill land">랜딩: AI 추천 상품</span><span class="mpill gold">★★★★</span></div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FFB800;box-shadow:0 0 0 2px #FFB800;"></div></div>
-        <span class="stage-name">등록 후 5일 거래 없음</span>
-        <span class="stage-timing">listing_date D+5 · 거래 0건</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">미접속 D+30 휴면 진입</span>
+        <span class="stage-timing">휴면 안내 + 최후 시도</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#26</span><span class="ctrig">미접속 D+30, 휴면 안내</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span></div>
+            <div class="p-title">😴 현우님 계정이 휴면으로 전환됩니다</div>
+            <div class="p-body">30일간 접속이 없어 곧 휴면 처리돼요. 지금 접속하면 휴면을 막을 수 있어요!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">📉 아직 거래 안 됐어요. 가격 낮춰볼까요?</div>
-            <div class="notif-body">비슷한 상품 평균가보다 [N]% 높아요. 5% 인하하면 조회수 2배 올라가요!</div>
+          <div class="cmeta"><span class="mpill land">랜딩: 홈</span><span class="mpill gold">★★★★</span></div>
+        </div>
+
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#27</span><span class="ctrig">마지막 구매 후 D+35 미접속</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span></div>
+            <div class="p-title">그때 구매하셨던 장비, 잘 사용하고 계신가요?</div>
+            <div class="p-body">소모품이 다 떨어질 때쯤이에요. 재입고된 아이템 확인해보세요!</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 가격 수정</span>
-            <span class="mpill auto">배치 자동화</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 소모품 재구매</span><span class="mpill gold">★★★★★</span></div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FF5050;box-shadow:0 0 0 2px #FF5050;"></div></div>
-        <span class="stage-name">구매 문의 미답변</span>
-        <span class="stage-timing">문의 후 1시간 미답변</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">휴면 D+60 · 시즌 윈백</span>
+        <span class="stage-timing">윈백 1·2차 + 시즌 트리거</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-t">T</span>
-            <span class="card-trig">inquiry_received 1시간 미답변</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#31</span><span class="ctrig">휴면 60일</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span></div>
+            <div class="p-title">60일 만이에요! 낚시 다시 시작해볼까요?</div>
+            <div class="p-body">이번 시즌 대박 포인트가 공개됐어요. 지금 접속하면 특별 할인쿠폰 드려요.</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">💬 구매 문의가 왔어요! 빨리 답변하세요</div>
-            <div class="notif-body">구매자가 기다리고 있어요. 빠른 답변이 거래 성사율을 3배 높여요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill warn">미답변 1시간</span>
-            <span class="mpill land">→ 채팅</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 시즌 추천</span></div>
         </div>
-      </div>
-    </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#10B981;box-shadow:0 0 0 2px #10B981;"></div></div>
-        <span class="stage-name">거래 완료 → 교차전환</span>
-        <span class="stage-timing">거래 완료 이벤트</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">판매자 → 신품 추천</span>
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#33</span><span class="ctrig">참돔 시즌 오픈 + 과거 예약 이력</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span></div>
+            <div class="p-title">🎯 참돔 시즌 오픈! 지난번 타셨던 선박에 자리 있어요</div>
+            <div class="p-body">현우님이 즐기셨던 참돔 시즌이 다시 시작됐어요. 같은 선박으로 올해도 도전하세요!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎉 판매 완료! 이제 신품으로 업그레이드할 때</div>
-            <div class="notif-body">판매 금액으로 최신 장비 구매하세요. 중고 판매 가격 + 쿠폰 = 역대급 할인!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 신상품 추천</span>
-            <span class="mpill auto">교차전환</span>
-          </div>
-        </div>
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">구매자 → 출조 유도</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎣 장비 입수 축하! 이제 바다로 가볼까요?</div>
-            <div class="notif-body">새로 구한 장비 들고 출조 어때요? 주말 인기 선박 자리 지금 확인해보세요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 예약 탐색</span>
-            <span class="mpill auto">교차전환</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 시즌 예약</span><span class="mpill gold">★★★★</span></div>
         </div>
       </div>
     </div>
 
   </div>
 </div>
-<div class="journey-panel" id="j-10">
-  <div class="journey-header">
-    <h2>교차 전환 타겟 — 예약↔커머스↔커뮤니티↔중고 4방향</h2>
-    <p>어바웃피싱의 핵심 LTV 전략. 하나의 버티컬만 쓰는 유저를 다른 버티컬로 연결한다. 예약→쇼핑, 쇼핑→예약, 커뮤니티→트랜잭션, 중고→신품/예약. 모든 전환에 구체적 금액 쿠폰을 인센티브로 삽입한다.</p>
-    <div class="j-meta">
-      <span class="j-meta-chip">총 알림 <strong>8건</strong></span>
-      <span class="j-meta-chip">알림톡 <strong>1건</strong></span>
-      <span class="j-meta-chip">4방향 교차전환</span>
+
+<!-- ===== PANEL 6: 보미 (머니 보유자) ===== -->
+<div class="panel" id="p6">
+  <div class="ph">
+    <div class="ph-top">
+      <div class="ph-avatar" style="background:#FFFBEB;">💰</div>
+      <div>
+        <h2>⑥ 보미 (31세, 머니 보유자)</h2>
+        <p class="ph-sub">이벤트로 받은 무료 머니 8,000원 보유 중. 사용하지 않고 방치. 만료 7일 전부터 소멸 방지 시퀀스 진입.</p>
+      </div>
+    </div>
+    <div class="ph-chips">
+      <div class="chip">시나리오 <strong>#99–103 + AT4</strong></div>
+      <div class="chip">KPI <strong>머니 사용률·만료 전 전환율</strong></div>
     </div>
   </div>
-  <div class="ch-filter">
-    <button class="ch-btn all-on" onclick="filt(this,'all','j-10')">전체</button>
-    <button class="ch-btn" onclick="filt(this,'push','j-10')">앱 푸시</button>
-    <button class="ch-btn" onclick="filt(this,'alimtalk','j-10')">알림톡</button>
-  </div>
+
   <div class="timeline">
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#3182F6;box-shadow:0 0 0 2px #3182F6;"></div></div>
-        <span class="stage-name">예약 → 쇼핑 교차전환</span>
-        <span class="stage-timing">예약 완료 후 D-7, D-3, 출조 완료 후</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">무료머니 보유 & 7일+ 미사용</span>
+        <span class="stage-timing">미사용 D+7</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">예약 완료 D-7 · 쇼핑 구매 0건</span>
+      <div class="cards">
+        <div class="card money">
+          <div class="ctop"><span class="cbadge money">머니</span><span class="cno">#100</span><span class="ctrig">무료머니 잔액 > 0, 7일 미사용</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--money)"></div><span class="app-nm">어바웃피싱</span></div>
+            <div class="p-title">💰 무료 머니가 남아있어요!</div>
+            <div class="p-body">이번 출조나 쇼핑에 써보세요. 8,000원짜리 기회를 놓치지 마세요!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎣 출조 D-7! 빠진 장비 없는지 체크해봤어요?</div>
-            <div class="notif-body">예약하신 [선박명] 출조에 꼭 필요한 장비·소모품 리스트예요. 지금 확인하세요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 장비 체크리스트</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">예약 완료 D-3 · 소모품 미구매</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">⚡ 출조 D-3! 이것만 챙기면 조과 보장</div>
-            <div class="notif-body">낚시줄·바늘·미끼 소모품 묶음이에요. 출조 전 마지막 구매 기회! 내일까지 배송가능.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 소모품 묶음</span>
-            <span class="mpill warn">배송 마감 임박</span>
-          </div>
-        </div>
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">출조 완료 이벤트 · 쿠폰 자동 지급</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎁 출조 수고하셨어요! 쇼핑 5,000원 쿠폰 드려요</div>
-            <div class="notif-body">오늘 조과 후기 쓰면 머니 1,000M 추가! 쿠폰+머니로 장비 업그레이드해보세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill gold">쇼핑쿠폰 5,000원</span>
-            <span class="mpill auto">출조 완료 트리거</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 머니 페이지</span><span class="mpill gold">★★★★</span></div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FFB800;box-shadow:0 0 0 2px #FFB800;"></div></div>
-        <span class="stage-name">쇼핑 → 예약 교차전환</span>
-        <span class="stage-timing">장비/소모품 구매 후 · 예약 0건</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">만료 D-7 · D-3 · D-1</span>
+        <span class="stage-timing">3단계 소멸 방지 시퀀스</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">장비 구매 완료 · 예약 이력 0건</span>
+      <div class="cards">
+        <div class="card money">
+          <div class="ctop"><span class="cbadge money">머니 D-7</span><span class="cno">#101</span><span class="ctrig">만료 7일 전 오전 11시</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--money)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오전 11:00</span></div>
+            <div class="p-title">8,000M 머니, 7일 후 사라져요!</div>
+            <div class="p-body">안 쓰면 소멸! 예약이든 쇼핑이든 바로 사용 가능해요. 지금 사용하세요!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🌊 새 장비 들고 바다로! 이번 주말 출조 어때요?</div>
-            <div class="notif-body">구매하신 장비에 딱 맞는 선박을 골라봤어요. 첫 예약 5,000원 할인 쿠폰도 드려요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill gold">예약 쿠폰 5,000원</span>
-            <span class="mpill land">→ 선박 추천</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 머니 페이지 → 결제</span><span class="mpill gold">★★★★★</span></div>
         </div>
-        <div class="notif-card alimtalk" data-ch="alimtalk">
-          <div class="card-top">
-            <span class="ch-badge alimtalk">알림톡</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">카카오 · 구매 후 D+0 발송</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#FEE500;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">구매 감사합니다! 출조 쿠폰이 도착했어요</div>
-            <div class="alimtalk-body">📦 {product_name} 주문 완료!
 
-🎫 출조 할인쿠폰이 도착했어요
-💰 예약 시 5,000원 즉시 할인
-⏰ 유효기간: 14일
-
-장비도 샀으니 이제 바다로!
-주말 인기 선박 자리 확인해보세요.</div>
-            <div class="alimtalk-btns">
-              <div class="alimtalk-btn">출조 예약하기 <span class="btn-arrow">→</span></div>
-              <div class="alimtalk-btn">쿠폰 확인하기 <span class="btn-arrow">→</span></div>
-            </div>
+        <div class="card warn-card">
+          <div class="ctop"><span class="cbadge warn">만료 긴급</span><span class="cno">#102</span><span class="ctrig">만료 D-3 오전 10시</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오전 10:00</span></div>
+            <div class="p-title">D-3! 8,000M 머니 소멸 임박</div>
+            <div class="p-body">3일 뒤 자동 소멸됩니다. 지금 바로 결제에 적용하세요!</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 예약/쿠폰</span>
-            <span class="mpill auto">구매 즉시 발동</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 결제 페이지</span><span class="mpill gold">★★★★★</span><span class="mpill urg">긴급</span></div>
         </div>
-      </div>
-    </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#10B981;box-shadow:0 0 0 2px #10B981;"></div></div>
-        <span class="stage-name">커뮤니티 → 트랜잭션 전환</span>
-        <span class="stage-timing">조과 열람 / 지역 게시글 활동 후</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">조과 상세 3회+ 열람 · 예약 0건</span>
+        <div class="card warn-card">
+          <div class="ctop"><span class="cbadge warn">당일 최후</span><span class="cno">#103</span><span class="ctrig">만료 D-1 오전 9시</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오전 9:00</span></div>
+            <div class="p-title">🚨 내일이면 머니 소멸!</div>
+            <div class="p-body">오늘 안 쓰면 8,000원 날아가요. 지금 결제하세요!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🐟 조과 보니까 가고 싶지 않으세요? 지금 자리 있어요</div>
-            <div class="notif-body">방금 보신 [지역] [어종] 조과, 같은 선박 이번 주 [N]석 남았어요. 지금 예약하세요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 해당 선박 예약</span>
-            <span class="mpill auto">조과 열람 트리거</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 결제 페이지</span><span class="mpill gold">★★★★★</span><span class="mpill urg">최후 알림</span></div>
         </div>
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">조과에 사용된 장비 열람 · 미구매</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎣 이 장비로 저 조과가 나왔어요! 바로 구매 가능해요</div>
-            <div class="notif-body">조과 게시물에서 사용한 [장비명]이 쇼핑몰에 있어요. 평점 4.8⭐ 인기 상품!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 장비 상세</span>
-            <span class="mpill auto">커뮤니티 트리거</span>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#7C3AED;box-shadow:0 0 0 2px #7C3AED;"></div></div>
-        <span class="stage-name">중고장터 → 신품·예약 교차전환</span>
-        <span class="stage-timing">중고 거래 완료 직후 · 구매자</span>
-      </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">중고 거래 완료 · 신품 미구매</span>
+        <div class="card">
+          <div class="ctop">
+            <span class="cbadge alim">알림톡</span>
+            <span class="cno">AT4</span>
+            <span class="ctrig">쿠폰 만료 D-3</span>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🛒 중고로 장비 갖추셨나요? 신품 소모품은 쇼핑몰이 저렴해요</div>
-            <div class="notif-body">낚싯줄·바늘·채비 등 소모품은 신품이 안전해요. 첫 쇼핑 3,000원 쿠폰 드려요!</div>
+          <div class="alim-box">
+            <div class="alim-hd"><span class="alim-logo">카카오</span><span class="alim-sender">어바웃피싱</span></div>
+            <div class="alim-body">[어바웃피싱] 쿠폰이 곧 만료됩니다!
+
+🎫 신규가입 웰컴 쿠폰
+💰 할인금액: 5,000원
+⏰ 만료일: 2026-04-05
+
+지금 사용하지 않으면 사라져요!</div>
+            <div class="alim-btns"><span class="alim-btn">쿠폰 사용하기 →</span></div>
           </div>
-          <div class="card-meta">
-            <span class="mpill gold">쇼핑 3,000원 쿠폰</span>
-            <span class="mpill land">→ 소모품 카테고리</span>
-            <span class="mpill auto">거래완료 트리거</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 결제 페이지</span><span class="mpill gold">★★★★</span></div>
         </div>
       </div>
     </div>
 
   </div>
 </div>
-<div class="journey-panel" id="j-11">
-  <div class="journey-header">
-    <h2>신규가입 교차전환 — 신규 → 쇼핑·예약 동시 전환</h2>
-    <p>신규가입 유저의 첫 14~21일이 최대 LTV를 결정한다. 가입 즉시 머니·쿠폰으로 심리적 장벽을 낮추고, 쇼핑과 예약 두 영역 모두에 접근하게 유도한다.</p>
-    <div class="j-meta">
-      <span class="j-meta-chip">총 알림 <strong>9건</strong></span>
-      <span class="j-meta-chip">전환 기간 <strong>14~21일</strong></span>
-      <span class="j-meta-chip">목표 CV <strong>두 영역 모두</strong></span>
+
+<!-- ===== PANEL 7: 재원 (시즌 낚시꾼) ===== -->
+<div class="panel" id="p7">
+  <div class="ph">
+    <div class="ph-top">
+      <div class="ph-avatar" style="background:#F0F9FF;">🌊</div>
+      <div>
+        <h2>⑦ 재원 (50세, 시즌 낚시꾼)</h2>
+        <p class="ph-sub">매년 참돔·가자미 시즌에 출조. 날씨 변화에 민감하고 소셜프루프에 반응 높음. 주말 출조 선호.</p>
+      </div>
+    </div>
+    <div class="ph-chips">
+      <div class="chip">시나리오 <strong>#121–126 + #33 + #139</strong></div>
+      <div class="chip">KPI <strong>시즌 예약 전환율·날씨 CTR</strong></div>
     </div>
   </div>
-  <div class="ch-filter">
-    <button class="ch-btn all-on" onclick="filt(this,'all','j-11')">전체</button>
-    <button class="ch-btn" onclick="filt(this,'push','j-11')">앱 푸시</button>
-    <button class="ch-btn" onclick="filt(this,'alimtalk','j-11')">알림톡</button>
-  </div>
+
   <div class="timeline">
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#7B61FF;box-shadow:0 0 0 2px #7B61FF;"></div></div>
-        <span class="stage-name">가입 즉시 (D+0)</span>
-        <span class="stage-timing">가입완료 이벤트</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">참돔 시즌 오픈</span>
+        <span class="stage-timing">시즌 오픈 당일 오전 10시</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-r">R</span>
-            <span class="card-trig">자동 발송</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#124</span><span class="ctrig">참돔 시즌 오픈 트리거</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오전 10:00</span></div>
+            <div class="p-title">참돔 시즌 시작! 🎣</div>
+            <div class="p-body">올해 첫 참돔 출조, 지금 예약하세요. 시즌 초반 포인트가 가장 좋아요!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎁 가입축하! 200M 머니 + 쿠폰 도착</div>
-            <div class="notif-body">웰컴 머니 200M과 쇼핑 3,000원·예약 5,000원 쿠폰이 도착했어요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 예약 탐색</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-        <div class="notif-card alimtalk" data-ch="alimtalk">
-          <div class="card-top">
-            <span class="ch-badge alimtalk">알림톡</span>
-            <span class="tier-b tier-r">R</span>
-            <span class="card-trig">카카오 로그인</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#FEE500;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">어바웃피싱 가입을 환영합니다!</div>
-            <div class="alimtalk-body">웰컴 혜택 4가지가 준비돼 있어요!
-
-🎁 200M 머니 충전 완료
-🎣 5,000원 예약 쿠폰 (14일 한정)
-🛍️ 3,000원 쇼핑 쿠폰 (14일 한정)
-⭐ 신규가입 VIP 혜택 추가
-
-오늘부터 시작해보세요!</div>
-            <div class="alimtalk-btns">
-              <div class="alimtalk-btn">쿠폰 사용하기 <span class="btn-arrow">→</span></div>
-              <div class="alimtalk-btn">장비 구경하기 <span class="btn-arrow">→</span></div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 홈</span>
-            <span class="mpill auto">자동화</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 참돔 예약 (어종 필터)</span><span class="mpill gold">★★★★★</span></div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot"></div></div>
-        <span class="stage-name">쇼핑 탐색 유도 (D+1~3)</span>
-        <span class="stage-timing">D+1 오후 3시, D+2 오후 8시</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">주말 날씨 좋을 때 (목요일)</span>
+        <span class="stage-timing">목 오후 5시, 파고 낮음·맑음 예보</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">쇼핑 미방문 조건</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#123</span><span class="ctrig">주말 날씨 맑음·파고 낮음 예보</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">목 오후 5:00</span></div>
+            <div class="p-title">이번 주말 날씨 최고예요! ☀️</div>
+            <div class="p-body">출조하기 딱 좋은 날씨예요. 파고 0.5m 예상 — 지금 예약하세요!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎣 낚시인 87%가 선택한 인기 장비 TOP 5</div>
-            <div class="notif-body">가입 쿠폰 3,000원으로 첫 장비 할인받으세요! 지금만 드리는 혜택입니다.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 인기상품</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">D+2 저녁 8시</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">🎣 첫 출조 5,000원 할인! 이번 주말 어때요?</div>
-            <div class="notif-body">첫 예약 쿠폰으로 부담 없이 출조 시작하세요. 인기 선박 자리 확인해보세요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 예약 탐색</span>
-            <span class="mpill auto">자동화</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 예약 리스트</span><span class="mpill gold">★★★★★</span></div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#FF5050;box-shadow:0 0 0 2px #FF5050;"></div></div>
-        <span class="stage-name">첫 전환 압박 (D+5~7)</span>
-        <span class="stage-timing">D+5 오후 6시, D+7 저녁 8시</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">인기 선박 예약 급증 (소셜프루프)</span>
+        <span class="stage-timing">1시간 내 예약 3건+ 감지 시</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">두 영역 모두 미전환</span>
+      <div class="cards">
+        <div class="card push">
+          <div class="ctop"><span class="cbadge push">앱 푸시</span><span class="cno">#126</span><span class="ctrig">관심 선박 예약 급증 감지</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--cta)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">즉시</span></div>
+            <div class="p-title">🔥 지금 이 선박 예약 폭주 중!</div>
+            <div class="p-body">거제 파라다이스호 잔여 2석이 빠르게 줄고 있어요. 지금 안 잡으면 마감!</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">⏰ 가입쿠폰 7일 남았어요! 지금 안 쓰면 사라져요</div>
-            <div class="notif-body">14일 한정 쿠폰이 곧 소멸됩니다. 지금 바로 쓰세요!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill warn">남은 기한: 7일</span>
-            <span class="mpill auto">자동화</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 해당 선박 예약</span><span class="mpill gold">★★★★</span><span class="mpill auto">실시간 감지</span></div>
         </div>
-        <div class="notif-card alimtalk" data-ch="alimtalk">
-          <div class="card-top">
-            <span class="ch-badge alimtalk">알림톡</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">D+7 미전환자</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#FEE500;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">마지막 기회! 가입 혜택 종료 D-7</div>
-            <div class="alimtalk-body">가입쿠폰이 7일 남았어요!
 
-✓ 5,000원 예약 할인
-✓ 3,000원 쇼핑 할인  
-✓ 200M 머니 (무제한)
-
-지금 바로 써보세요!</div>
-            <div class="alimtalk-btns">
-              <div class="alimtalk-btn">예약 하기 <span class="btn-arrow">→</span></div>
-              <div class="alimtalk-btn">쇼핑 가기 <span class="btn-arrow">→</span></div>
-            </div>
+        <div class="card warn-card">
+          <div class="ctop"><span class="cbadge warn">좌석 임박</span><span class="cno">#139 (R6)</span><span class="ctrig">잔여석 2석 이하 실시간</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">즉시</span></div>
+            <div class="p-title">⚡ 거제 파라다이스호 잔여 2석! 지금 안 잡으면 끝</div>
+            <div class="p-body">4월 12일 마감 직전! 평소 예약률 98% 선박이에요. 관심 있었다면 지금입니다!</div>
           </div>
-          <div class="card-meta">
-            <span class="mpill land">→ 홈</span>
-            <span class="mpill auto">자동화</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 선박 예약</span><span class="mpill gold">★★★★★</span><span class="mpill urg">잔여석 2석</span></div>
         </div>
       </div>
     </div>
 
-    <div class="stage-group">
-      <div class="stage-label">
-        <div class="stage-dot-sp"><div class="stage-dot" style="background:#10B981;box-shadow:0 0 0 2px #10B981;"></div></div>
-        <span class="stage-name">미전환 리커버리 (D+14~21)</span>
-        <span class="stage-timing">D+14, D+21</span>
+    <div class="stage">
+      <div class="stage-lbl">
+        <div class="stage-dot"></div>
+        <span class="stage-name">예약 확정 후 — 악천후 예보</span>
+        <span class="stage-timing">출조 D-2, 파고 2m+ 예보</span>
       </div>
-      <div class="notif-cards">
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">쿠폰 소멸 후 신규활성화</span>
+      <div class="cards">
+        <div class="card warn-card">
+          <div class="ctop"><span class="cbadge warn">안전 알림</span><span class="cno">#122</span><span class="ctrig">출조 D-2, 악천후 예보 감지</span></div>
+          <div class="prev">
+            <div class="prev-hd"><div class="app-dot" style="background:var(--red)"></div><span class="app-nm">어바웃피싱</span><span class="p-time">오전 9:00</span></div>
+            <div class="p-title">⚠️ 출조일 기상 악화 예보</div>
+            <div class="p-body">파고 2.5m, 바람 12m/s 예상. 안전을 위해 일정 변경을 권장드려요.</div>
           </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">아직 첫 경험 안 해보셨어요? 특별 쿠폰 드려요</div>
-            <div class="notif-body">신규 혜택이 종료됐지만, 다시 한번 기회를 드립니다. 첫 구매 추가 쿠폰을 확인하세요.</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill gold">추가 기회 쿠폰</span>
-            <span class="mpill auto">자동화</span>
-          </div>
-        </div>
-        <div class="notif-card push" data-ch="push">
-          <div class="card-top">
-            <span class="ch-badge push">앱 푸시</span>
-            <span class="tier-b tier-m">M</span>
-            <span class="card-trig">D+21 마지막 시도</span>
-          </div>
-          <div class="notif-prev">
-            <div class="prev-hd"><div class="app-dot" style="background:#3182F6;"></div><span class="app-name">어바웃피싱</span></div>
-            <div class="notif-title">마지막 기회! 가입 혜택이 곧 사라져요</div>
-            <div class="notif-body">머니는 계속 쓸 수 있어요. 지금 첫 경험을 시작하면 200M 추가 적립!</div>
-          </div>
-          <div class="card-meta">
-            <span class="mpill warn">최종 안내</span>
-            <span class="mpill auto">자동화</span>
-          </div>
+          <div class="cmeta"><span class="mpill land">랜딩: 예약 변경/취소</span><span class="mpill gold">★★★★★</span><span class="mpill urg">안전 최우선</span></div>
         </div>
       </div>
     </div>
 
   </div>
 </div>
-
 
 </div><!-- /content -->
 </div><!-- /main -->
+
 <script>
-function showJ(idx){
-  document.querySelectorAll('.journey-panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
-  document.querySelectorAll('.persona-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
-  const panel=document.getElementById('j-'+idx);
-  if(panel){
-    panel.querySelectorAll('.ch-btn').forEach(b=>b.classList.remove('all-on','push-on','alim-on','sms-on'));
-    const first=panel.querySelector('.ch-btn');
-    if(first)first.classList.add('all-on');
-    panel.querySelectorAll('.notif-card').forEach(c=>c.classList.remove('hidden'));
-  }
-}
-function filt(btn,ch,pid){
-  const panel=document.getElementById(pid);
-  btn.closest('.ch-filter').querySelectorAll('.ch-btn').forEach(b=>b.classList.remove('all-on','push-on','alim-on','sms-on'));
-  if(ch==='all')btn.classList.add('all-on');
-  else if(ch==='push')btn.classList.add('push-on');
-  else if(ch==='alimtalk')btn.classList.add('alim-on');
-  else if(ch==='sms')btn.classList.add('sms-on');
-  panel.querySelectorAll('.notif-card').forEach(c=>{
-    c.classList.toggle('hidden',ch!=='all'&&c.dataset.ch!==ch);
+function show(n){
+  document.querySelectorAll('.panel').forEach((p,i)=>{
+    p.classList.toggle('active', i===n);
+  });
+  document.querySelectorAll('.pbtn').forEach((b,i)=>{
+    b.classList.toggle('active', i===n);
   });
 }
 </script>
